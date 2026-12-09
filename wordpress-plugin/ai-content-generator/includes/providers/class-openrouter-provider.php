@@ -321,7 +321,7 @@ class AICG_OpenRouter_Provider extends AICG_AI_Provider_Base {
         }
 
         if (!isset($response['choices'][0]['message']['content'])) {
-            return new WP_Error('invalid_response', __('Respuesta inválida de OpenRouter', 'ai-content-generator'));
+            return new WP_Error('invalid_response', __('Invalid response from OpenRouter', 'ai-content-generator'));
         }
 
         $message = $response['choices'][0]['message'];
@@ -335,7 +335,7 @@ class AICG_OpenRouter_Provider extends AICG_AI_Provider_Base {
                 'empty_completion',
                 sprintf(
                     /* translators: %s: finish_reason devuelto por la API */
-                    __('OpenRouter no devolvió contenido (finish_reason: %s). Los modelos razonadores pueden agotar max_tokens antes de responder; aumenta el límite o usa un modelo no razonador.', 'ai-content-generator'),
+                    __('OpenRouter returned no content (finish_reason: %s). Reasoning models can exhaust max_tokens before answering; raise the limit or use a non-reasoning model.', 'ai-content-generator'),
                     $finish_reason
                 )
             );
@@ -426,7 +426,7 @@ class AICG_OpenRouter_Provider extends AICG_AI_Provider_Base {
             if (!isset($response['data'][0]['url'])) {
                 AICG_Logger::debug('[AICG] OpenRouter image response: ' . substr(print_r($response, true), 0, 500)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Logging de depuración condicionado a WP_DEBUG.
                 $this->timeout = $original_timeout;
-                return new WP_Error('invalid_response', __('Respuesta inválida para generación de imagen', 'ai-content-generator'));
+                return new WP_Error('invalid_response', __('Invalid response for image generation', 'ai-content-generator'));
             }
 
             $cost = isset($image_models[$options['model']]['cost_' . $options['quality']])
@@ -602,7 +602,7 @@ class AICG_OpenRouter_Provider extends AICG_AI_Provider_Base {
             AICG_Logger::debug('[AICG] OpenRouter full response: ' . substr(print_r($response, true), 0, 500)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Logging de depuración condicionado a WP_DEBUG.
             return new WP_Error(
                 'no_image_in_response',
-                __('No se encontró una imagen en la respuesta del modelo. Verifica que el modelo soporta generación de imágenes.', 'ai-content-generator')
+                __('No image was found in the model\'s response. Check that the model supports image generation.', 'ai-content-generator')
             );
         }
 
@@ -676,7 +676,7 @@ class AICG_OpenRouter_Provider extends AICG_AI_Provider_Base {
             $image_url = $response['data'][0]['url'];
         } else {
             AICG_Logger::debug('[AICG] No image in images endpoint response: ' . substr(print_r($response, true), 0, 500)); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- Logging de depuración condicionado a WP_DEBUG.
-            return new WP_Error('no_image', __('No se encontró imagen en la respuesta', 'ai-content-generator'));
+            return new WP_Error('no_image', __('No image found in the response', 'ai-content-generator'));
         }
 
         return array(

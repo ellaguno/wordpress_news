@@ -71,26 +71,26 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
 <div class="wrap aicg-history">
     <h1>
         <span class="dashicons dashicons-backup"></span>
-        <?php esc_html_e('Historial de Generaciones', 'ai-content-generator'); ?>
+        <?php esc_html_e('Generation History', 'ai-content-generator'); ?>
     </h1>
 
     <!-- Estadísticas resumen -->
     <div class="aicg-history-stats">
         <div class="aicg-stat-box">
             <span class="aicg-stat-value"><?php echo intval($stats->articles); ?></span>
-            <span class="aicg-stat-label"><?php esc_html_e('Artículos', 'ai-content-generator'); ?></span>
+            <span class="aicg-stat-label"><?php esc_html_e('Articles', 'ai-content-generator'); ?></span>
         </div>
         <div class="aicg-stat-box">
             <span class="aicg-stat-value"><?php echo intval($stats->news); ?></span>
-            <span class="aicg-stat-label"><?php esc_html_e('Noticias', 'ai-content-generator'); ?></span>
+            <span class="aicg-stat-label"><?php esc_html_e('News', 'ai-content-generator'); ?></span>
         </div>
         <div class="aicg-stat-box">
-            <span class="aicg-stat-value"><?php echo number_format(intval($stats->total_tokens)); ?></span>
-            <span class="aicg-stat-label"><?php esc_html_e('Tokens Totales', 'ai-content-generator'); ?></span>
+            <span class="aicg-stat-value"><?php echo esc_html(number_format_i18n(intval($stats->total_tokens))); ?></span>
+            <span class="aicg-stat-label"><?php esc_html_e('Total Tokens', 'ai-content-generator'); ?></span>
         </div>
         <div class="aicg-stat-box">
-            <span class="aicg-stat-value">$<?php echo number_format(floatval($stats->total_cost), 2); ?></span>
-            <span class="aicg-stat-label"><?php esc_html_e('Costo Total', 'ai-content-generator'); ?></span>
+            <span class="aicg-stat-value">$<?php echo esc_html(number_format_i18n(floatval($stats->total_cost), 2)); ?></span>
+            <span class="aicg-stat-label"><?php esc_html_e('Total Cost', 'ai-content-generator'); ?></span>
         </div>
     </div>
 
@@ -100,13 +100,13 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
             <input type="hidden" name="page" value="aicg-history">
 
             <select name="type">
-                <option value=""><?php esc_html_e('Todos los tipos', 'ai-content-generator'); ?></option>
-                <option value="article" <?php selected($type_filter, 'article'); ?>><?php esc_html_e('Artículos', 'ai-content-generator'); ?></option>
-                <option value="news" <?php selected($type_filter, 'news'); ?>><?php esc_html_e('Noticias', 'ai-content-generator'); ?></option>
+                <option value=""><?php esc_html_e('All types', 'ai-content-generator'); ?></option>
+                <option value="article" <?php selected($type_filter, 'article'); ?>><?php esc_html_e('Articles', 'ai-content-generator'); ?></option>
+                <option value="news" <?php selected($type_filter, 'news'); ?>><?php esc_html_e('News', 'ai-content-generator'); ?></option>
             </select>
 
             <select name="provider">
-                <option value=""><?php esc_html_e('Todos los proveedores', 'ai-content-generator'); ?></option>
+                <option value=""><?php esc_html_e('All providers', 'ai-content-generator'); ?></option>
                 <option value="openai" <?php selected($provider_filter, 'openai'); ?>>OpenAI</option>
                 <option value="anthropic" <?php selected($provider_filter, 'anthropic'); ?>>Anthropic</option>
                 <option value="deepseek" <?php selected($provider_filter, 'deepseek'); ?>>DeepSeek</option>
@@ -114,16 +114,16 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
             </select>
 
             <select name="status">
-                <option value=""><?php esc_html_e('Todos los estados', 'ai-content-generator'); ?></option>
-                <option value="success" <?php selected($status_filter, 'success'); ?>><?php esc_html_e('Éxito', 'ai-content-generator'); ?></option>
+                <option value=""><?php esc_html_e('All statuses', 'ai-content-generator'); ?></option>
+                <option value="success" <?php selected($status_filter, 'success'); ?>><?php esc_html_e('Success', 'ai-content-generator'); ?></option>
                 <option value="error" <?php selected($status_filter, 'error'); ?>><?php esc_html_e('Error', 'ai-content-generator'); ?></option>
             </select>
 
-            <button type="submit" class="button"><?php esc_html_e('Filtrar', 'ai-content-generator'); ?></button>
+            <button type="submit" class="button"><?php esc_html_e('Filter', 'ai-content-generator'); ?></button>
 
             <?php if ($type_filter || $provider_filter || $status_filter) : ?>
                 <a href="<?php echo esc_url(admin_url('admin.php?page=aicg-history')); ?>" class="button">
-                    <?php esc_html_e('Limpiar filtros', 'ai-content-generator'); ?>
+                    <?php esc_html_e('Clear filters', 'ai-content-generator'); ?>
                 </a>
             <?php endif; ?>
         </form>
@@ -132,21 +132,21 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
     <!-- Tabla de historial -->
     <?php if (empty($items)) : ?>
         <div class="aicg-no-results">
-            <p><?php esc_html_e('No se encontraron registros.', 'ai-content-generator'); ?></p>
+            <p><?php esc_html_e('No records found.', 'ai-content-generator'); ?></p>
         </div>
     <?php else : ?>
         <table class="wp-list-table widefat fixed striped">
             <thead>
                 <tr>
-                    <th class="column-date"><?php esc_html_e('Fecha', 'ai-content-generator'); ?></th>
-                    <th class="column-type"><?php esc_html_e('Tipo', 'ai-content-generator'); ?></th>
-                    <th class="column-status"><?php esc_html_e('Estado', 'ai-content-generator'); ?></th>
-                    <th class="column-topic"><?php esc_html_e('Tema', 'ai-content-generator'); ?></th>
-                    <th class="column-provider"><?php esc_html_e('Proveedor', 'ai-content-generator'); ?></th>
-                    <th class="column-model"><?php esc_html_e('Modelo', 'ai-content-generator'); ?></th>
+                    <th class="column-date"><?php esc_html_e('Date', 'ai-content-generator'); ?></th>
+                    <th class="column-type"><?php esc_html_e('Type', 'ai-content-generator'); ?></th>
+                    <th class="column-status"><?php esc_html_e('Status', 'ai-content-generator'); ?></th>
+                    <th class="column-topic"><?php esc_html_e('Topic', 'ai-content-generator'); ?></th>
+                    <th class="column-provider"><?php esc_html_e('Provider', 'ai-content-generator'); ?></th>
+                    <th class="column-model"><?php esc_html_e('Model', 'ai-content-generator'); ?></th>
                     <th class="column-tokens"><?php esc_html_e('Tokens', 'ai-content-generator'); ?></th>
-                    <th class="column-cost"><?php esc_html_e('Costo', 'ai-content-generator'); ?></th>
-                    <th class="column-actions"><?php esc_html_e('Acciones', 'ai-content-generator'); ?></th>
+                    <th class="column-cost"><?php esc_html_e('Cost', 'ai-content-generator'); ?></th>
+                    <th class="column-actions"><?php esc_html_e('Actions', 'ai-content-generator'); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -162,12 +162,12 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
                         <?php if ($item->type === 'article') : ?>
                             <span class="aicg-type-badge aicg-type-article">
                                 <span class="dashicons dashicons-media-document"></span>
-                                <?php esc_html_e('Artículo', 'ai-content-generator'); ?>
+                                <?php esc_html_e('Article', 'ai-content-generator'); ?>
                             </span>
                         <?php else : ?>
                             <span class="aicg-type-badge aicg-type-news">
                                 <span class="dashicons dashicons-rss"></span>
-                                <?php esc_html_e('Noticias', 'ai-content-generator'); ?>
+                                <?php esc_html_e('News', 'ai-content-generator'); ?>
                             </span>
                         <?php endif; ?>
                     </td>
@@ -183,7 +183,7 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
                         <?php else : ?>
                             <span class="aicg-status-ok">
                                 <span class="dashicons dashicons-yes-alt"></span>
-                                <?php esc_html_e('Éxito', 'ai-content-generator'); ?>
+                                <?php esc_html_e('Success', 'ai-content-generator'); ?>
                             </span>
                         <?php endif; ?>
                     </td>
@@ -200,24 +200,24 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
                         <code><?php echo esc_html($item->model); ?></code>
                     </td>
                     <td class="column-tokens">
-                        <?php echo number_format($item->tokens_used); ?>
+                        <?php echo esc_html(number_format_i18n($item->tokens_used)); ?>
                     </td>
                     <td class="column-cost">
-                        $<?php echo number_format($item->cost, 4); ?>
+                        $<?php echo esc_html(number_format_i18n($item->cost, 4)); ?>
                     </td>
                     <td class="column-actions">
                         <?php if ($item->post_id && get_post($item->post_id)) : ?>
-                            <a href="<?php echo esc_url(get_permalink($item->post_id)); ?>" target="_blank" class="button button-small" title="<?php esc_attr_e('Ver', 'ai-content-generator'); ?>">
+                            <a href="<?php echo esc_url(get_permalink($item->post_id)); ?>" target="_blank" class="button button-small" title="<?php esc_attr_e('View', 'ai-content-generator'); ?>">
                                 <span class="dashicons dashicons-visibility"></span>
-                                <span class="screen-reader-text"><?php esc_html_e('Ver post', 'ai-content-generator'); ?></span>
+                                <span class="screen-reader-text"><?php esc_html_e('View post', 'ai-content-generator'); ?></span>
                             </a>
-                            <a href="<?php echo esc_url(get_edit_post_link($item->post_id)); ?>" target="_blank" class="button button-small" title="<?php esc_attr_e('Editar', 'ai-content-generator'); ?>">
+                            <a href="<?php echo esc_url(get_edit_post_link($item->post_id)); ?>" target="_blank" class="button button-small" title="<?php esc_attr_e('Edit', 'ai-content-generator'); ?>">
                                 <span class="dashicons dashicons-edit"></span>
-                                <span class="screen-reader-text"><?php esc_html_e('Editar post', 'ai-content-generator'); ?></span>
+                                <span class="screen-reader-text"><?php esc_html_e('Edit post', 'ai-content-generator'); ?></span>
                             </a>
                         <?php elseif ($item->post_id) : ?>
-                            <span class="aicg-no-post" title="<?php esc_attr_e('El post fue eliminado', 'ai-content-generator'); ?>">
-                                <?php esc_html_e('(post eliminado)', 'ai-content-generator'); ?>
+                            <span class="aicg-no-post" title="<?php esc_attr_e('The post was deleted', 'ai-content-generator'); ?>">
+                                <?php esc_html_e('(post deleted)', 'ai-content-generator'); ?>
                             </span>
                         <?php else : ?>
                             <span class="aicg-no-post">-</span>
@@ -236,8 +236,8 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
                     <?php
                     printf(
                         /* translators: %s: número de elementos. */
-                        esc_html(_n('%s elemento', '%s elementos', $total_items, 'ai-content-generator')),
-                        esc_html(number_format($total_items))
+                        esc_html(_n('%s item', '%s items', $total_items, 'ai-content-generator')),
+                        esc_html(number_format_i18n($total_items))
                     ); ?>
                 </span>
                 <span class="pagination-links">
@@ -249,11 +249,11 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
 
                     if ($current_page > 1) : ?>
                         <a class="first-page button" href="<?php echo esc_url($base_url . '&paged=1'); ?>">
-                            <span class="screen-reader-text"><?php esc_html_e('Primera página', 'ai-content-generator'); ?></span>
+                            <span class="screen-reader-text"><?php esc_html_e('First page', 'ai-content-generator'); ?></span>
                             <span aria-hidden="true">&laquo;</span>
                         </a>
                         <a class="prev-page button" href="<?php echo esc_url($base_url . '&paged=' . ($current_page - 1)); ?>">
-                            <span class="screen-reader-text"><?php esc_html_e('Página anterior', 'ai-content-generator'); ?></span>
+                            <span class="screen-reader-text"><?php esc_html_e('Previous page', 'ai-content-generator'); ?></span>
                             <span aria-hidden="true">&lsaquo;</span>
                         </a>
                     <?php endif; ?>
@@ -266,11 +266,11 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
 
                     <?php if ($current_page < $total_pages) : ?>
                         <a class="next-page button" href="<?php echo esc_url($base_url . '&paged=' . ($current_page + 1)); ?>">
-                            <span class="screen-reader-text"><?php esc_html_e('Página siguiente', 'ai-content-generator'); ?></span>
+                            <span class="screen-reader-text"><?php esc_html_e('Next page', 'ai-content-generator'); ?></span>
                             <span aria-hidden="true">&rsaquo;</span>
                         </a>
                         <a class="last-page button" href="<?php echo esc_url($base_url . '&paged=' . $total_pages); ?>">
-                            <span class="screen-reader-text"><?php esc_html_e('Última página', 'ai-content-generator'); ?></span>
+                            <span class="screen-reader-text"><?php esc_html_e('Last page', 'ai-content-generator'); ?></span>
                             <span aria-hidden="true">&raquo;</span>
                         </a>
                     <?php endif; ?>

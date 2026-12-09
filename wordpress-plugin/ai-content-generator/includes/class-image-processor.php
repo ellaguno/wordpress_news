@@ -44,7 +44,7 @@ class AICG_Image_Processor {
             return new WP_Error(
                 'download_error',
                 /* translators: %d: código de estado HTTP */
-                sprintf(__('Error al descargar imagen: HTTP %d', 'ai-content-generator'), $status_code)
+                sprintf(__('Error downloading image: HTTP %d', 'ai-content-generator'), $status_code)
             );
         }
 
@@ -52,7 +52,7 @@ class AICG_Image_Processor {
         if (strpos($content_type, 'image') === false) {
             return new WP_Error(
                 'invalid_content',
-                __('El contenido descargado no es una imagen', 'ai-content-generator')
+                __('The downloaded content is not an image', 'ai-content-generator')
             );
         }
 
@@ -70,7 +70,7 @@ class AICG_Image_Processor {
         if (!preg_match('/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/', $data_url, $matches)) {
             return new WP_Error(
                 'invalid_data_url',
-                __('Formato de data URL inválido', 'ai-content-generator')
+                __('Invalid data URL format', 'ai-content-generator')
             );
         }
 
@@ -83,7 +83,7 @@ class AICG_Image_Processor {
         if ($image_data === false) {
             return new WP_Error(
                 'base64_decode_error',
-                __('Error al decodificar datos base64', 'ai-content-generator')
+                __('Error decoding base64 data', 'ai-content-generator')
             );
         }
 
@@ -91,7 +91,7 @@ class AICG_Image_Processor {
         if (strlen($image_data) < 8) {
             return new WP_Error(
                 'invalid_image_data',
-                __('Los datos de imagen son demasiado pequeños', 'ai-content-generator')
+                __('The image data is too small', 'ai-content-generator')
             );
         }
 
@@ -106,7 +106,7 @@ class AICG_Image_Processor {
             AICG_Logger::debug('[AICG] Image header bytes: ' . bin2hex(substr($header, 0, 4)));
             return new WP_Error(
                 'invalid_image_format',
-                __('El formato de imagen no es válido (esperado PNG, JPEG, GIF o WebP)', 'ai-content-generator')
+                __('Invalid image format (expected PNG, JPEG, GIF or WebP)', 'ai-content-generator')
             );
         }
 
@@ -151,7 +151,7 @@ class AICG_Image_Processor {
     public function apply_watermark($image_data, $watermark_id) {
         // Verificar que GD está disponible
         if (!function_exists('imagecreatefrompng')) {
-            return new WP_Error('gd_not_available', __('La extensión GD no está disponible', 'ai-content-generator'));
+            return new WP_Error('gd_not_available', __('The GD extension is not available', 'ai-content-generator'));
         }
 
         // Obtener ruta de la marca de agua
@@ -163,7 +163,7 @@ class AICG_Image_Processor {
         // Crear imagen desde datos
         $image = @imagecreatefromstring($image_data);
         if (!$image) {
-            return new WP_Error('image_create_error', __('No se pudo crear la imagen', 'ai-content-generator'));
+            return new WP_Error('image_create_error', __('Could not create the image', 'ai-content-generator'));
         }
 
         // Cargar marca de agua
@@ -275,7 +275,7 @@ class AICG_Image_Processor {
         // Guardar archivo
         $saved = file_put_contents($file_path, $image_data);
         if ($saved === false) {
-            return new WP_Error('file_save_error', __('No se pudo guardar el archivo', 'ai-content-generator'));
+            return new WP_Error('file_save_error', __('Could not save the file', 'ai-content-generator'));
         }
 
         // Obtener tipo MIME
@@ -321,12 +321,12 @@ class AICG_Image_Processor {
      */
     public function resize($image_data, $max_width, $max_height) {
         if (!function_exists('imagecreatefrompng')) {
-            return new WP_Error('gd_not_available', __('La extensión GD no está disponible', 'ai-content-generator'));
+            return new WP_Error('gd_not_available', __('The GD extension is not available', 'ai-content-generator'));
         }
 
         $image = @imagecreatefromstring($image_data);
         if (!$image) {
-            return new WP_Error('image_create_error', __('No se pudo crear la imagen', 'ai-content-generator'));
+            return new WP_Error('image_create_error', __('Could not create the image', 'ai-content-generator'));
         }
 
         $width = imagesx($image);
@@ -403,7 +403,7 @@ class AICG_Image_Processor {
      */
     public function svg_to_png($svg_path) {
         if (!file_exists($svg_path)) {
-            return new WP_Error('file_not_found', __('Archivo SVG no encontrado', 'ai-content-generator'));
+            return new WP_Error('file_not_found', __('SVG file not found', 'ai-content-generator'));
         }
 
         // Intentar con Imagick

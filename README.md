@@ -6,14 +6,14 @@ This repository contains two tools:
 
 | Component | Path | Status |
 |-----------|------|--------|
-| **AI Content Generator** — WordPress plugin | [`wordpress-plugin/ai-content-generator`](wordpress-plugin/ai-content-generator) | Active (v2.10.6) |
+| **AI Content Generator** — WordPress plugin | [`wordpress-plugin/ai-content-generator`](wordpress-plugin/ai-content-generator) | Active (v2.11.0) |
 | Python publisher (CLI, XML-RPC) | [`publica.py`](publica.py), [`src/`](src) | Legacy |
 
 ---
 
 ## AI Content Generator (WordPress plugin)
 
-**Current version:** 2.10.6 · **Requires WordPress:** 5.8+ · **Tested up to:** 7.0 · **Requires PHP:** 7.4+ · **License:** GPLv2 or later
+**Current version:** 2.11.0 · **Requires WordPress:** 5.8+ · **Tested up to:** 7.0 · **Requires PHP:** 7.4+ · **License:** GPLv2 or later
 
 ### Features
 
@@ -25,7 +25,7 @@ This repository contains two tools:
 - **Dashboard & history:** statistics, next scheduled runs with a "Run now" button, token and cost tracking (total and current month), success/error history with filters.
 - **Notifications:** optional email alerts for scheduled runs (all runs or errors only).
 
-> **Note:** the plugin's admin interface is currently in Spanish.
+- **Translations:** the interface is in English and ships with a Spanish translation (used for any `es_*` locale). A `.pot` template in [`languages/`](wordpress-plugin/ai-content-generator/languages) is provided for new translations.
 
 ### Installation
 
@@ -39,8 +39,8 @@ This repository contains two tools:
 
 2. In WordPress, go to **Plugins → Add New → Upload Plugin** and upload the zip (or copy the `ai-content-generator` folder into `wp-content/plugins/`).
 3. Activate the plugin.
-4. Go to **AI Content → Configuración** (Settings), enter the API key for your provider and click **Probar Conexión** (Test Connection).
-5. Configure your article topics and news topics/sources, then generate content from **AI Content → Generar Artículo** (Generate Article) or **Generar Noticias** (Generate News).
+4. Go to **AI Content → Settings**, enter the API key for your provider and click **Test Connection**.
+5. Configure your article topics and news topics/sources, then generate content from **AI Content → Generate Article** or **Generate News**.
 
 ### Scheduled generation
 

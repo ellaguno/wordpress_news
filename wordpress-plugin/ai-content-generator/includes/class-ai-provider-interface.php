@@ -151,7 +151,7 @@ abstract class AICG_AI_Provider_Base implements AICG_AI_Provider_Interface {
             $error_message = isset($data['error']['message'])
                 ? $data['error']['message']
                 /* translators: %d: código de estado HTTP */
-                : sprintf(__('Error HTTP %d', 'ai-content-generator'), $status_code);
+                : sprintf(__('HTTP error %d', 'ai-content-generator'), $status_code);
 
             return new WP_Error('api_error', $error_message, array('status' => $status_code));
         }
@@ -238,7 +238,7 @@ abstract class AICG_AI_Provider_Base implements AICG_AI_Provider_Interface {
      */
     public function test_connection() {
         if (!$this->is_configured()) {
-            return new WP_Error('not_configured', __('API Key no configurada', 'ai-content-generator'));
+            return new WP_Error('not_configured', __('API key not configured', 'ai-content-generator'));
         }
 
         $result = $this->generate_text('Di "Hola, la conexión funciona correctamente." en una sola línea.', array(

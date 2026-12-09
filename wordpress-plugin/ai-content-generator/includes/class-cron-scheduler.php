@@ -82,7 +82,7 @@ class AICG_Cron_Scheduler {
         if (!isset($schedules['weekly'])) {
             $schedules['weekly'] = array(
                 'interval' => 604800, // 7 días
-                'display' => __('Una vez a la semana', 'ai-content-generator')
+                'display' => __('Once a week', 'ai-content-generator')
             );
         }
 
@@ -90,7 +90,7 @@ class AICG_Cron_Scheduler {
         if (!isset($schedules['sixhourly'])) {
             $schedules['sixhourly'] = array(
                 'interval' => 21600, // 6 horas
-                'display' => __('Cada 6 horas', 'ai-content-generator')
+                'display' => __('Every 6 hours', 'ai-content-generator')
             );
         }
 
@@ -98,7 +98,7 @@ class AICG_Cron_Scheduler {
         if (!isset($schedules['eighthourly'])) {
             $schedules['eighthourly'] = array(
                 'interval' => 28800, // 8 horas
-                'display' => __('Cada 8 horas', 'ai-content-generator')
+                'display' => __('Every 8 hours', 'ai-content-generator')
             );
         }
 
@@ -117,7 +117,7 @@ class AICG_Cron_Scheduler {
         // Evitar ejecuciones solapadas: una generación puede tardar varios minutos
         // y WP-Cron puede disparar el mismo evento dos veces (doble post, doble gasto en API)
         if (!$this->acquire_lock('article')) {
-            $this->log_error('article', __('Ejecución omitida: hay otra generación de artículo en curso', 'ai-content-generator'));
+            $this->log_error('article', __('Run skipped: another article generation is in progress', 'ai-content-generator'));
             return;
         }
 
@@ -125,14 +125,14 @@ class AICG_Cron_Scheduler {
             // Verificar que haya proveedor configurado
             $provider = AICG_AI_Provider_Factory::get_text_provider();
             if (is_wp_error($provider) || !$provider->is_configured()) {
-                $this->log_error('article', __('Proveedor de IA no configurado', 'ai-content-generator'));
+                $this->log_error('article', __('AI provider not configured', 'ai-content-generator'));
                 return;
             }
 
             // Obtener tema aleatorio
             $topics = get_option('aicg_article_topics', array());
             if (empty($topics)) {
-                $this->log_error('article', __('No hay temas configurados', 'ai-content-generator'));
+                $this->log_error('article', __('No topics configured', 'ai-content-generator'));
                 return;
             }
 
@@ -157,7 +157,7 @@ class AICG_Cron_Scheduler {
             // Log de éxito
             $this->log_success('article', sprintf(
                 /* translators: 1: título del artículo, 2: ID del post */
-                __('Artículo generado: "%1$s" (Post ID: %2$d)', 'ai-content-generator'),
+                __('Article generated: "%1$s" (Post ID: %2$d)', 'ai-content-generator'),
                 $result['title'],
                 $result['post_id']
             ));
@@ -180,7 +180,7 @@ class AICG_Cron_Scheduler {
 
         // Evitar ejecuciones solapadas (ver run_scheduled_article)
         if (!$this->acquire_lock('news')) {
-            $this->log_error('news', __('Ejecución omitida: hay otra generación de noticias en curso', 'ai-content-generator'));
+            $this->log_error('news', __('Run skipped: another news generation is in progress', 'ai-content-generator'));
             return;
         }
 
@@ -188,14 +188,14 @@ class AICG_Cron_Scheduler {
             // Verificar proveedor
             $provider = AICG_AI_Provider_Factory::get_text_provider();
             if (is_wp_error($provider) || !$provider->is_configured()) {
-                $this->log_error('news', __('Proveedor de IA no configurado', 'ai-content-generator'));
+                $this->log_error('news', __('AI provider not configured', 'ai-content-generator'));
                 return;
             }
 
             // Verificar temas
             $topics = get_option('aicg_news_topics', array());
             if (empty($topics)) {
-                $this->log_error('news', __('No hay temas de noticias configurados', 'ai-content-generator'));
+                $this->log_error('news', __('No news topics configured', 'ai-content-generator'));
                 return;
             }
 
@@ -217,7 +217,7 @@ class AICG_Cron_Scheduler {
             // Log de éxito
             $this->log_success('news', sprintf(
                 /* translators: 1: ID del post, 2: número de noticias */
-                __('Resumen de noticias generado (Post ID: %1$d, Noticias: %2$d)', 'ai-content-generator'),
+                __('News digest generated (Post ID: %1$d, News: %2$d)', 'ai-content-generator'),
                 $result['post_id'],
                 $result['news_count']
             ));
@@ -395,13 +395,13 @@ class AICG_Cron_Scheduler {
         if (get_option('aicg_notify_admin', false)) {
             $subject = sprintf(
                 /* translators: %s: nombre del sitio */
-                __('[%s] Error en la generación automática de contenido', 'ai-content-generator'),
+                __('[%s] Automatic content generation error', 'ai-content-generator'),
                 get_bloginfo('name')
             );
             $body = sprintf(
                 /* translators: 1: tipo de tarea, 2: mensaje de error, 3: fecha, 4: URL del dashboard */
-                __("Falló una tarea programada del plugin AI Content Generator.\n\nTipo: %1\$s\nError: %2\$s\nFecha: %3\$s\n\nRevisa el dashboard del plugin: %4\$s", 'ai-content-generator'),
-                $type === 'article' ? __('Artículo', 'ai-content-generator') : __('Noticias', 'ai-content-generator'),
+                __("A scheduled task of the AI Content Generator plugin failed.\n\nType: %1\$s\nError: %2\$s\nDate: %3\$s\n\nCheck the plugin dashboard: %4\$s", 'ai-content-generator'),
+                $type === 'article' ? __('Article', 'ai-content-generator') : __('News', 'ai-content-generator'),
                 $message,
                 current_time('mysql'),
                 admin_url('admin.php?page=aicg-dashboard')
@@ -447,12 +447,12 @@ class AICG_Cron_Scheduler {
         if ($type === 'article') {
             $subject = sprintf(
                 /* translators: %s: nombre del sitio */
-                __('[%s] Nuevo artículo generado automáticamente', 'ai-content-generator'),
+                __('[%s] New article generated automatically', 'ai-content-generator'),
                 $site_name
             );
             $message = sprintf(
                 /* translators: 1: título, 2: tema, 3: tokens usados, 4: costo estimado, 5: URL de edición */
-                __("Se ha generado un nuevo artículo automáticamente:\n\nTítulo: %1\$s\nTema: %2\$s\nTokens usados: %3\$d\nCosto estimado: \$%4\$s\n\nEditar: %5\$s", 'ai-content-generator'),
+                __("A new article was generated automatically:\n\nTitle: %1\$s\nTopic: %2\$s\nTokens used: %3\$d\nEstimated cost: \$%4\$s\n\nEdit: %5\$s", 'ai-content-generator'),
                 $result['title'],
                 $result['topic'],
                 $result['tokens_used'],
@@ -462,12 +462,12 @@ class AICG_Cron_Scheduler {
         } else {
             $subject = sprintf(
                 /* translators: %s: nombre del sitio */
-                __('[%s] Nuevo resumen de noticias generado', 'ai-content-generator'),
+                __('[%s] New news digest generated', 'ai-content-generator'),
                 $site_name
             );
             $message = sprintf(
                 /* translators: 1: temas, 2: noticias procesadas, 3: tokens usados, 4: costo estimado, 5: URL de edición */
-                __("Se ha generado un nuevo resumen de noticias:\n\nTemas: %1\$s\nNoticias procesadas: %2\$d\nTokens usados: %3\$d\nCosto estimado: \$%4\$s\n\nEditar: %5\$s", 'ai-content-generator'),
+                __("A new news digest was generated:\n\nTopics: %1\$s\nNews processed: %2\$d\nTokens used: %3\$d\nEstimated cost: \$%4\$s\n\nEdit: %5\$s", 'ai-content-generator'),
                 implode(', ', $result['topics_processed']),
                 $result['news_count'],
                 $result['tokens_used'],
@@ -487,10 +487,10 @@ class AICG_Cron_Scheduler {
      */
     public static function get_frequency_label($frequency) {
         $labels = array(
-            'hourly'     => __('Cada hora', 'ai-content-generator'),
-            'twicedaily' => __('Dos veces al día', 'ai-content-generator'),
-            'daily'      => __('Diario', 'ai-content-generator'),
-            'weekly'     => __('Semanal', 'ai-content-generator'),
+            'hourly'     => __('Hourly', 'ai-content-generator'),
+            'twicedaily' => __('Twice daily', 'ai-content-generator'),
+            'daily'      => __('Daily', 'ai-content-generator'),
+            'weekly'     => __('Weekly', 'ai-content-generator'),
         );
         if (isset($labels[$frequency])) {
             return $labels[$frequency];
@@ -543,6 +543,6 @@ class AICG_Cron_Scheduler {
             return $scheduler->run_scheduled_news();
         }
 
-        return new WP_Error('invalid_type', __('Tipo de tarea no válido', 'ai-content-generator'));
+        return new WP_Error('invalid_type', __('Invalid task type', 'ai-content-generator'));
     }
 }

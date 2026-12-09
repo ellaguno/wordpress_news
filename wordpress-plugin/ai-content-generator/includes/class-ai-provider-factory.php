@@ -41,7 +41,7 @@ class AICG_AI_Provider_Factory {
                 'invalid_provider',
                 sprintf(
                     /* translators: 1: nombre del proveedor solicitado, 2: lista de proveedores disponibles */
-                    __('Proveedor de IA no válido: %1$s. Proveedores disponibles: %2$s', 'ai-content-generator'),
+                    __('Invalid AI provider: %1$s. Available providers: %2$s', 'ai-content-generator'),
                     $provider_name,
                     implode(', ', array_keys(self::$providers))
                 )
@@ -54,7 +54,7 @@ class AICG_AI_Provider_Factory {
             return new WP_Error(
                 'class_not_found',
                 /* translators: %s: nombre de la clase del proveedor */
-                sprintf(__('Clase del proveedor no encontrada: %s', 'ai-content-generator'), $class_name)
+                sprintf(__('Provider class not found: %s', 'ai-content-generator'), $class_name)
             );
         }
 
@@ -70,25 +70,25 @@ class AICG_AI_Provider_Factory {
         return array(
             'openai' => array(
                 'name' => 'OpenAI',
-                'description' => __('GPT-4, GPT-3.5 y DALL-E para generación de texto e imágenes', 'ai-content-generator'),
+                'description' => __('GPT-4, GPT-3.5 and DALL-E for text and image generation', 'ai-content-generator'),
                 'supports_images' => true,
                 'website' => 'https://openai.com'
             ),
             'anthropic' => array(
                 'name' => 'Anthropic',
-                'description' => __('Claude - modelos de IA seguros y útiles', 'ai-content-generator'),
+                'description' => __('Claude - safe and helpful AI models', 'ai-content-generator'),
                 'supports_images' => false,
                 'website' => 'https://anthropic.com'
             ),
             'deepseek' => array(
                 'name' => 'DeepSeek',
-                'description' => __('Modelos de IA de alto rendimiento y bajo costo', 'ai-content-generator'),
+                'description' => __('High-performance, low-cost AI models', 'ai-content-generator'),
                 'supports_images' => false,
                 'website' => 'https://deepseek.com'
             ),
             'openrouter' => array(
                 'name' => 'OpenRouter',
-                'description' => __('Acceso unificado a múltiples modelos de IA (GPT, Claude, Llama, Gemini, etc.)', 'ai-content-generator'),
+                'description' => __('Unified access to multiple AI models (GPT, Claude, Llama, Gemini, etc.)', 'ai-content-generator'),
                 'supports_images' => true,
                 'website' => 'https://openrouter.ai'
             )

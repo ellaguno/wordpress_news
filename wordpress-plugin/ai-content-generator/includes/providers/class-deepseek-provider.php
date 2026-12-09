@@ -130,7 +130,7 @@ class AICG_DeepSeek_Provider extends AICG_AI_Provider_Base {
         }
 
         if (!isset($response['choices'][0]['message']['content'])) {
-            return new WP_Error('invalid_response', __('Respuesta inválida de DeepSeek', 'ai-content-generator'));
+            return new WP_Error('invalid_response', __('Invalid response from DeepSeek', 'ai-content-generator'));
         }
 
         $message = $response['choices'][0]['message'];
@@ -145,7 +145,7 @@ class AICG_DeepSeek_Provider extends AICG_AI_Provider_Base {
                 'empty_completion',
                 sprintf(
                     /* translators: %s: finish_reason devuelto por la API */
-                    __('DeepSeek no devolvió contenido (finish_reason: %s). Los modelos razonadores pueden agotar max_tokens antes de responder; aumenta el límite o usa un modelo no razonador.', 'ai-content-generator'),
+                    __('DeepSeek returned no content (finish_reason: %s). Reasoning models can exhaust max_tokens before answering; raise the limit or use a non-reasoning model.', 'ai-content-generator'),
                     $finish_reason
                 )
             );
@@ -179,7 +179,7 @@ class AICG_DeepSeek_Provider extends AICG_AI_Provider_Base {
     public function generate_image($prompt, $options = array()) {
         return new WP_Error(
             'not_supported',
-            __('DeepSeek no soporta generación de imágenes. Use OpenAI DALL-E u otro proveedor.', 'ai-content-generator')
+            __('DeepSeek does not support image generation. Use OpenAI DALL-E or another provider.', 'ai-content-generator')
         );
     }
 

@@ -107,7 +107,7 @@ class AICG_News_Aggregator {
         }
 
         if (!$this->provider->is_configured()) {
-            return new WP_Error('provider_not_configured', __('Proveedor de IA no configurado', 'ai-content-generator'));
+            return new WP_Error('provider_not_configured', __('AI provider not configured', 'ai-content-generator'));
         }
 
         // Si no hay temas, usar los configurados
@@ -117,7 +117,7 @@ class AICG_News_Aggregator {
         }
 
         if (empty($args['topics'])) {
-            return new WP_Error('no_topics', __('No hay temas de noticias configurados', 'ai-content-generator'));
+            return new WP_Error('no_topics', __('No news topics configured', 'ai-content-generator'));
         }
 
         $result = array(
@@ -142,7 +142,7 @@ class AICG_News_Aggregator {
             $content_parts = array('<div class="aicg-news-summary">');
 
             // Obtener titulares principales (necesarios para imagen aunque no se muestren)
-            do_action('aicg_progress', 10, __('Obteniendo titulares...', 'ai-content-generator'));
+            do_action('aicg_progress', 10, __('Fetching headlines...', 'ai-content-generator'));
             $headlines = $this->fetch_main_headlines();
             $main_headlines = $headlines; // Guardar para generar imagen después
 
@@ -177,7 +177,7 @@ class AICG_News_Aggregator {
                 $topic_percent = 20 + (int) (($topic_index / $topic_total) * 60);
                 do_action('aicg_progress', $topic_percent, sprintf(
                     /* translators: %s: nombre del tema */
-                    __('Procesando: %s', 'ai-content-generator'),
+                    __('Processing: %s', 'ai-content-generator'),
                     $topic
                 ));
                 $topic_index++;
@@ -218,7 +218,7 @@ class AICG_News_Aggregator {
                 if (empty($news)) {
                     AICG_Logger::debug('[AICG] Sin noticias para "' . $topic . '" después de filtros');
                     $topic_detail['status'] = 'no_news';
-                    $topic_detail['message'] = __('Sin noticias disponibles para este tema', 'ai-content-generator');
+                    $topic_detail['message'] = __('No news available for this topic', 'ai-content-generator');
                     $result['topics_details'][] = $topic_detail;
                     continue;
                 }
@@ -237,7 +237,7 @@ class AICG_News_Aggregator {
                 if (empty($topic_summary['content'])) {
                     AICG_Logger::debug('[AICG] Resumen vacío para tema "' . $topic . '"');
                     $topic_detail['status'] = 'empty';
-                    $topic_detail['message'] = __('No se pudo generar resumen', 'ai-content-generator');
+                    $topic_detail['message'] = __('Could not generate summary', 'ai-content-generator');
                     $result['topics_details'][] = $topic_detail;
                     continue;
                 }
@@ -318,7 +318,7 @@ class AICG_News_Aggregator {
                             $source_name = trim($matches[1]);
                         }
                     }
-                    $tooltip = !empty($source_name) ? esc_attr($source_name) : esc_attr__('Ver fuente', 'ai-content-generator');
+                    $tooltip = !empty($source_name) ? esc_attr($source_name) : esc_attr__('View source', 'ai-content-generator');
 
                     switch ($ref_style) {
                         case 'circle':
@@ -387,10 +387,10 @@ class AICG_News_Aggregator {
             // MÁS las noticias que quedaron en el artículo, y reportar su estado
             $headlines_summary_html = '';
             if ($args['include_headlines']) {
-                do_action('aicg_progress', 82, __('Generando resumen general...', 'ai-content-generator'));
+                do_action('aicg_progress', 82, __('Generating general summary...', 'ai-content-generator'));
 
                 $summary_detail = array(
-                    'name' => __('Resumen General', 'ai-content-generator'),
+                    'name' => __('General Summary', 'ai-content-generator'),
                     'news_count' => 0,
                     'images_count' => 0,
                     'images_source' => '',
@@ -414,7 +414,7 @@ class AICG_News_Aggregator {
                     $summary_result = $this->generate_headlines_summary($summary_headlines);
                     if (!is_wp_error($summary_result) && !empty($summary_result['content'])) {
                         $headlines_summary_html = '<div class="aicg-general-summary">'
-                            . '<h2>' . esc_html__('Resumen del Día', 'ai-content-generator') . '</h2>'
+                            . '<h2>' . esc_html__('Daily Summary', 'ai-content-generator') . '</h2>'
                             . $summary_result['content']
                             . '</div>';
                         $result['tokens_used'] += isset($summary_result['usage']['total_tokens']) ? $summary_result['usage']['total_tokens'] : 0;
@@ -428,12 +428,12 @@ class AICG_News_Aggregator {
                     } else {
                         AICG_Logger::debug('[AICG] El proveedor devolvió un resumen general vacío');
                         $summary_detail['status'] = 'empty';
-                        $summary_detail['message'] = __('El proveedor devolvió un resumen vacío', 'ai-content-generator');
+                        $summary_detail['message'] = __('The provider returned an empty summary', 'ai-content-generator');
                     }
                 } else {
                     AICG_Logger::debug('[AICG] Sin titulares ni noticias para el resumen general');
                     $summary_detail['status'] = 'no_news';
-                    $summary_detail['message'] = __('Sin titulares disponibles (fuentes RSS sin resultados)', 'ai-content-generator');
+                    $summary_detail['message'] = __('No headlines available (RSS sources returned no results)', 'ai-content-generator');
                 }
 
                 // Mostrarlo como primera fila del detalle por sección
@@ -443,7 +443,7 @@ class AICG_News_Aggregator {
             // Generar título
             $date_formatted = wp_date('l, j \d\e F \d\e Y');
             /* translators: %s: fecha del resumen */
-            $result['title'] = sprintf(__('Resumen de noticias - %s', 'ai-content-generator'), $date_formatted);
+            $result['title'] = sprintf(__('News digest - %s', 'ai-content-generator'), $date_formatted);
 
             $result['content'] = implode("\n", $content_parts);
             $result['content'] = str_replace('<!--AICG_HEADLINES_SUMMARY_PLACEHOLDER-->', $headlines_summary_html, $result['content']);
@@ -454,7 +454,7 @@ class AICG_News_Aggregator {
 
             if (empty($content_without_wrapper) && empty($result['topics_processed'])) {
                 AICG_Logger::debug('[AICG] No se generó contenido de noticias. Topics procesados: 0');
-                return new WP_Error('no_content', __('No se pudo generar contenido. Verifica que hay noticias disponibles y que el proveedor de IA está funcionando correctamente.', 'ai-content-generator'));
+                return new WP_Error('no_content', __('Could not generate content. Check that news is available and that the AI provider is working correctly.', 'ai-content-generator'));
             }
 
             AICG_Logger::debug('[AICG] Contenido generado. Topics: ' . implode(', ', $result['topics_processed']) . ' | Tokens: ' . $result['tokens_used']);
@@ -491,7 +491,7 @@ class AICG_News_Aggregator {
 
                         if (!is_wp_error($image_result) && !empty($image_result['attachment_id'])) {
                             $generated_image_url = wp_get_attachment_url($image_result['attachment_id']);
-                            $generated_image_alt = __('Imagen generada para el resumen de noticias', 'ai-content-generator');
+                            $generated_image_alt = __('Generated image for the news digest', 'ai-content-generator');
 
                             $generated_image_data = array(
                                 'url' => $generated_image_url,
@@ -576,7 +576,7 @@ class AICG_News_Aggregator {
             }
 
             // Crear post
-            do_action('aicg_progress', 90, __('Publicando...', 'ai-content-generator'));
+            do_action('aicg_progress', 90, __('Publishing...', 'ai-content-generator'));
             $post_id = $this->create_post($result, $args);
 
             if (is_wp_error($post_id)) {
@@ -1965,7 +1965,7 @@ EJEMPLO DE FORMATO:
         }
 
         if (!$image_provider->is_configured()) {
-            return new WP_Error('image_provider_not_configured', __('Proveedor de imágenes no configurado', 'ai-content-generator'));
+            return new WP_Error('image_provider_not_configured', __('Image provider not configured', 'ai-content-generator'));
         }
 
         // Crear prompt basado en los titulares
@@ -2030,7 +2030,7 @@ EJEMPLO DE FORMATO:
         // Es una URL remota: validar destino (anti-SSRF) y descargar
         if (!$this->is_safe_remote_url($image_url)) {
             AICG_Logger::debug('[AICG] Imagen bloqueada por seguridad (SSRF): ' . substr($image_url, 0, 100));
-            return new WP_Error('unsafe_url', __('URL de imagen bloqueada por seguridad', 'ai-content-generator'));
+            return new WP_Error('unsafe_url', __('Image URL blocked for security reasons', 'ai-content-generator'));
         }
 
         $tmp_file = download_url($image_url);
@@ -2060,7 +2060,7 @@ EJEMPLO DE FORMATO:
         );
 
         // Mover a la biblioteca de medios
-        $attachment_id = media_handle_sideload($file_array, 0, __('Imagen de resumen de noticias', 'ai-content-generator'));
+        $attachment_id = media_handle_sideload($file_array, 0, __('News digest image', 'ai-content-generator'));
 
         // Limpiar archivo temporal si hubo error
         if (is_wp_error($attachment_id)) {
@@ -2083,7 +2083,7 @@ EJEMPLO DE FORMATO:
         // Extraer tipo MIME y datos base64 (soporta formatos como png, jpeg, webp, gif)
         if (!preg_match('/^data:image\/([a-zA-Z0-9+]+);base64,(.+)$/s', $data_url, $matches)) {
             AICG_Logger::debug('[AICG] Invalid base64 format. First 100 chars: ' . substr($data_url, 0, 100));
-            return new WP_Error('invalid_base64', __('Formato de imagen base64 inválido', 'ai-content-generator'));
+            return new WP_Error('invalid_base64', __('Invalid base64 image format', 'ai-content-generator'));
         }
 
         $image_type = strtolower($matches[1]);
@@ -2095,7 +2095,7 @@ EJEMPLO DE FORMATO:
         $image_data = base64_decode($base64_data, true);
         if ($image_data === false) {
             AICG_Logger::debug('[AICG] Failed to decode base64 data');
-            return new WP_Error('decode_error', __('Error al decodificar imagen base64', 'ai-content-generator'));
+            return new WP_Error('decode_error', __('Error decoding base64 image', 'ai-content-generator'));
         }
 
         AICG_Logger::debug('[AICG] Decoded image size: ' . strlen($image_data) . ' bytes');
@@ -2127,7 +2127,7 @@ EJEMPLO DE FORMATO:
         $bytes_written = file_put_contents($tmp_file, $image_data);
         if ($bytes_written === false) {
             AICG_Logger::debug('[AICG] Failed to write image to: ' . $tmp_file);
-            return new WP_Error('write_error', __('Error al escribir archivo de imagen', 'ai-content-generator'));
+            return new WP_Error('write_error', __('Error writing image file', 'ai-content-generator'));
         }
 
         AICG_Logger::debug('[AICG] Image written to: ' . $tmp_file . ' (' . $bytes_written . ' bytes)');
@@ -2139,7 +2139,7 @@ EJEMPLO DE FORMATO:
         );
 
         // Mover a la biblioteca de medios
-        $attachment_id = media_handle_sideload($file_array, 0, __('Imagen de resumen de noticias', 'ai-content-generator'));
+        $attachment_id = media_handle_sideload($file_array, 0, __('News digest image', 'ai-content-generator'));
 
         // Limpiar archivo temporal si hubo error
         if (is_wp_error($attachment_id)) {
@@ -2208,7 +2208,7 @@ EJEMPLO DE FORMATO:
         $valid_mimes = array('image/jpeg', 'image/png', 'image/gif', 'image/webp');
         if (!in_array($mime_type, $valid_mimes)) {
             wp_delete_file($tmp_file);
-            return new WP_Error('invalid_image', __('Tipo de imagen no válido', 'ai-content-generator'));
+            return new WP_Error('invalid_image', __('Invalid image type', 'ai-content-generator'));
         }
 
         $ext = 'jpg';
@@ -2233,7 +2233,7 @@ EJEMPLO DE FORMATO:
         );
 
         // Subir a biblioteca de medios
-        $alt_text = $title ?: __('Imagen de noticia', 'ai-content-generator');
+        $alt_text = $title ?: __('News image', 'ai-content-generator');
         $attachment_id = media_handle_sideload($file_array, 0, $alt_text);
 
         if (is_wp_error($attachment_id)) {
@@ -2554,7 +2554,7 @@ EJEMPLO DE FORMATO:
         }
 
         if (empty($post_id)) {
-            return new WP_Error('post_creation_failed', __('No se pudo crear el post en WordPress', 'ai-content-generator'));
+            return new WP_Error('post_creation_failed', __('Could not create the post in WordPress', 'ai-content-generator'));
         }
 
         // Tags (solo para posts)

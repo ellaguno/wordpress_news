@@ -156,7 +156,7 @@ class AICG_Anthropic_Provider extends AICG_AI_Provider_Base {
         }
 
         if (!isset($response['content'][0]['text'])) {
-            return new WP_Error('invalid_response', __('Respuesta inválida de Anthropic', 'ai-content-generator'));
+            return new WP_Error('invalid_response', __('Invalid response from Anthropic', 'ai-content-generator'));
         }
 
         $usage = isset($response['usage']) ? array(
@@ -191,7 +191,7 @@ class AICG_Anthropic_Provider extends AICG_AI_Provider_Base {
     public function generate_image($prompt, $options = array()) {
         return new WP_Error(
             'not_supported',
-            __('Anthropic no soporta generación de imágenes. Use OpenAI DALL-E u otro proveedor.', 'ai-content-generator')
+            __('Anthropic does not support image generation. Use OpenAI DALL-E or another provider.', 'ai-content-generator')
         );
     }
 

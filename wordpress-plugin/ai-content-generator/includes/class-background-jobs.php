@@ -73,7 +73,7 @@ class AICG_Background_Jobs {
             'type'    => $type,
             'status'  => 'queued',
             'percent' => 0,
-            'message' => __('En cola...', 'ai-content-generator'),
+            'message' => __('Queued...', 'ai-content-generator'),
             'result'  => null,
             'error'   => null,
             'args'    => $args,
@@ -123,7 +123,7 @@ class AICG_Background_Jobs {
         self::update($job_id, array(
             'status'  => 'running',
             'percent' => 5,
-            'message' => __('Iniciando generación...', 'ai-content-generator'),
+            'message' => __('Starting generation...', 'ai-content-generator'),
         ));
 
         try {
@@ -146,7 +146,7 @@ class AICG_Background_Jobs {
                 self::update($job_id, array(
                     'status'  => 'done',
                     'percent' => 100,
-                    'message' => __('Completado', 'ai-content-generator'),
+                    'message' => __('Completed', 'ai-content-generator'),
                     'result'  => self::format_result($job['type'], $result),
                 ));
             }
@@ -200,7 +200,7 @@ class AICG_Background_Jobs {
             $common['topic'] = isset($result['topic']) ? $result['topic'] : '';
             $common['message'] = sprintf(
                 /* translators: %s: título del artículo */
-                __('Artículo "%s" generado exitosamente.', 'ai-content-generator'),
+                __('Article "%s" generated successfully.', 'ai-content-generator'),
                 $common['title']
             );
         } else {
@@ -209,7 +209,7 @@ class AICG_Background_Jobs {
             $common['topics_details'] = isset($result['topics_details']) ? $result['topics_details'] : array();
             $common['message'] = sprintf(
                 /* translators: 1: número de noticias, 2: número de temas */
-                __('Resumen de noticias generado con %1$d noticias de %2$d temas.', 'ai-content-generator'),
+                __('News digest generated with %1$d news items from %2$d topics.', 'ai-content-generator'),
                 $common['news_count'],
                 count($common['topics_processed'])
             );

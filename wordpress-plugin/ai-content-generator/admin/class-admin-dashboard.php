@@ -47,28 +47,53 @@ class AICG_Admin_Dashboard {
         wp_localize_script('aicg-admin-scripts', 'aicgAdmin', array(
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('aicg_admin_nonce'),
+            'historyUrl' => admin_url('admin.php?page=aicg-history'),
             'strings' => array(
-                'generating' => __('Generando...', 'ai-content-generator'),
-                'success' => __('Completado con éxito', 'ai-content-generator'),
+                'generating' => __('Generating...', 'ai-content-generator'),
+                'success' => __('Completed successfully', 'ai-content-generator'),
                 'error' => __('Error', 'ai-content-generator'),
-                'confirmDelete' => __('¿Estás seguro?', 'ai-content-generator'),
-                'testConnection' => __('Probar Conexión', 'ai-content-generator'),
-                'testingConnection' => __('Probando conexión...', 'ai-content-generator'),
-                'connectionSuccess' => __('Conexión exitosa', 'ai-content-generator'),
-                'connectionError' => __('Error de conexión', 'ai-content-generator'),
-                'queued' => __('En cola...', 'ai-content-generator'),
-                'timeout' => __('La generación está tardando más de lo esperado. Puede seguir ejecutándose en segundo plano; revisa el Historial en unos minutos.', 'ai-content-generator'),
-                'loadingModels' => __('Cargando...', 'ai-content-generator'),
-                'loadModels' => __('Cargar modelos', 'ai-content-generator'),
-                'modelsLoaded' => __('modelos cargados', 'ai-content-generator'),
-                'unsavedChanges' => __('Tienes cambios sin guardar. ¿Seguro que quieres salir?', 'ai-content-generator'),
-                'dragToReorder' => __('Arrastrar para reordenar', 'ai-content-generator'),
-                'topicName' => __('Nombre del tema', 'ai-content-generator'),
-                'imageUrlOptional' => __('URL de imagen (opcional)', 'ai-content-generator'),
-                'sourceName' => __('Nombre de la fuente', 'ai-content-generator'),
-                'rssFeedUrl' => __('URL del feed RSS', 'ai-content-generator'),
-                'selectWatermark' => __('Seleccionar Marca de Agua', 'ai-content-generator'),
-                'invalidWordRange' => __('El máximo de palabras no puede ser menor que el mínimo.', 'ai-content-generator')
+                'confirmDelete' => __('Are you sure?', 'ai-content-generator'),
+                'testConnection' => __('Test Connection', 'ai-content-generator'),
+                'testingConnection' => __('Testing connection...', 'ai-content-generator'),
+                'connectionSuccess' => __('Connection successful', 'ai-content-generator'),
+                'connectionError' => __('Connection error', 'ai-content-generator'),
+                'queued' => __('Queued...', 'ai-content-generator'),
+                'timeout' => __('Generation is taking longer than expected. It may still be running in the background; check the History in a few minutes.', 'ai-content-generator'),
+                'loadingModels' => __('Loading...', 'ai-content-generator'),
+                'loadModels' => __('Load models', 'ai-content-generator'),
+                'modelsLoaded' => __('models loaded', 'ai-content-generator'),
+                'unsavedChanges' => __('You have unsaved changes. Are you sure you want to leave?', 'ai-content-generator'),
+                'dragToReorder' => __('Drag to reorder', 'ai-content-generator'),
+                'topicName' => __('Topic name', 'ai-content-generator'),
+                'imageUrlOptional' => __('Image URL (optional)', 'ai-content-generator'),
+                'sourceName' => __('Source name', 'ai-content-generator'),
+                'rssFeedUrl' => __('RSS feed URL', 'ai-content-generator'),
+                'selectWatermark' => __('Select Watermark', 'ai-content-generator'),
+                'confirmRunNow' => __('This will generate content now and consume AI API credits. Continue?', 'ai-content-generator'),
+                'viewPost' => __('View post', 'ai-content-generator'),
+                'editPost' => __('Edit', 'ai-content-generator'),
+                'viewHistory' => __('View History', 'ai-content-generator'),
+                'confirmPublish' => __('The content will be published immediately, without prior review. Continue?', 'ai-content-generator'),
+                'topicRequired' => __('Enter a custom topic.', 'ai-content-generator'),
+                'selectTopic' => __('Select at least one topic.', 'ai-content-generator'),
+                'useThisImage' => __('Use this image', 'ai-content-generator'),
+                'selectNewsImage' => __('Select Featured Image for News', 'ai-content-generator'),
+                'totalNews' => __('Total news processed', 'ai-content-generator'),
+                'tokens' => __('Tokens', 'ai-content-generator'),
+                'cost' => __('Cost', 'ai-content-generator'),
+                'sectionDetails' => __('Breakdown by section', 'ai-content-generator'),
+                'colSection' => __('Section', 'ai-content-generator'),
+                'colSources' => __('Sources', 'ai-content-generator'),
+                'colImages' => __('Images', 'ai-content-generator'),
+                'colStatus' => __('Status', 'ai-content-generator'),
+                'statusProcessed' => __('Processed', 'ai-content-generator'),
+                'statusNoNews' => __('No news', 'ai-content-generator'),
+                'statusPending' => __('Pending', 'ai-content-generator'),
+                'imageFromSources' => __('from sources', 'ai-content-generator'),
+                'imageStatic' => __('static', 'ai-content-generator'),
+                'imageGenerated' => __('generated', 'ai-content-generator'),
+                'resuming' => __('Resuming the generation in progress...', 'ai-content-generator'),
+                'invalidWordRange' => __('The maximum word count cannot be lower than the minimum.', 'ai-content-generator')
             )
         ));
 
@@ -87,7 +112,7 @@ class AICG_Admin_Dashboard {
 
         // Verificar permisos
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Sin permisos suficientes', 'ai-content-generator'));
+            wp_send_json_error(__('Insufficient permissions', 'ai-content-generator'));
         }
 
         // Obtener parámetros
@@ -108,14 +133,14 @@ class AICG_Admin_Dashboard {
         }
 
         if (empty($topic)) {
-            wp_send_json_error(__('No se especificó un tema', 'ai-content-generator'));
+            wp_send_json_error(__('No topic was specified', 'ai-content-generator'));
         }
 
         // Validar min/max de palabras
         $min_words = absint($_POST['min_words'] ?? 1500);
         $max_words = absint($_POST['max_words'] ?? 2000);
         if ($max_words < $min_words) {
-            wp_send_json_error(__('El máximo de palabras no puede ser menor que el mínimo', 'ai-content-generator'));
+            wp_send_json_error(__('The maximum word count cannot be lower than the minimum', 'ai-content-generator'));
         }
 
         // Parámetros de generación
@@ -147,7 +172,7 @@ class AICG_Admin_Dashboard {
 
         // Verificar permisos
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Sin permisos suficientes', 'ai-content-generator'));
+            wp_send_json_error(__('Insufficient permissions', 'ai-content-generator'));
         }
 
         // Obtener parámetros
@@ -177,7 +202,7 @@ class AICG_Admin_Dashboard {
         check_ajax_referer('aicg_admin_nonce', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Sin permisos suficientes', 'ai-content-generator'));
+            wp_send_json_error(__('Insufficient permissions', 'ai-content-generator'));
         }
 
         $job_id = sanitize_text_field(wp_unslash($_POST['job_id'] ?? ''));
@@ -204,21 +229,27 @@ class AICG_Admin_Dashboard {
         check_admin_referer('aicg_run_now');
 
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Sin permisos suficientes', 'ai-content-generator'));
+            wp_die(esc_html__('Insufficient permissions', 'ai-content-generator'));
         }
 
         $type = isset($_GET['type']) && $_GET['type'] === 'news' ? 'news' : 'article';
 
         // Encolar como trabajo en segundo plano para no bloquear la respuesta
         if ($type === 'news') {
-            AICG_Background_Jobs::enqueue('news', array(
+            $job_id = AICG_Background_Jobs::enqueue('news', array(
                 'include_headlines' => true,
                 'post_status' => get_option('aicg_schedule_post_status', 'draft'),
             ));
         } else {
             $topics = get_option('aicg_article_topics', array());
             $topic = !empty($topics) ? $topics[array_rand($topics)] : '';
-            AICG_Background_Jobs::enqueue('article', array(
+            if ($topic === '') {
+                $referer = wp_get_referer();
+                $redirect = add_query_arg('aicg_ran_error', 'no_topics', $referer ? $referer : admin_url('admin.php?page=aicg-dashboard'));
+                wp_safe_redirect($redirect);
+                exit;
+            }
+            $job_id = AICG_Background_Jobs::enqueue('article', array(
                 'topic' => $topic,
                 'post_status' => get_option('aicg_schedule_post_status', 'draft'),
                 'generate_image' => true,
@@ -226,7 +257,10 @@ class AICG_Admin_Dashboard {
         }
 
         $referer = wp_get_referer();
-        $redirect = $referer ? add_query_arg('aicg_ran', $type, $referer) : admin_url('admin.php?page=aicg-dashboard');
+        $redirect = add_query_arg(
+            array('aicg_ran' => $type, 'aicg_job' => $job_id),
+            $referer ? remove_query_arg(array('aicg_ran', 'aicg_job', 'aicg_ran_error'), $referer) : admin_url('admin.php?page=aicg-dashboard')
+        );
         wp_safe_redirect($redirect);
         exit;
     }
@@ -238,7 +272,7 @@ class AICG_Admin_Dashboard {
         check_admin_referer('aicg_clear_cron_errors');
 
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('Sin permisos suficientes', 'ai-content-generator'));
+            wp_die(esc_html__('Insufficient permissions', 'ai-content-generator'));
         }
 
         delete_option('aicg_cron_errors');

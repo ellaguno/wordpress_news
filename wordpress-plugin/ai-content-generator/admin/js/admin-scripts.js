@@ -305,7 +305,7 @@
 
             const frame = wp.media({
                 title: aicgAdmin.strings.selectWatermark,
-                button: { text: 'Usar esta imagen' },
+                button: { text: aicgAdmin.strings.useThisImage },
                 multiple: false,
                 library: { type: 'image' }
             });
@@ -331,8 +331,8 @@
             e.preventDefault();
 
             const frame = wp.media({
-                title: 'Seleccionar Imagen Destacada para Noticias',
-                button: { text: 'Usar esta imagen' },
+                title: aicgAdmin.strings.selectNewsImage,
+                button: { text: aicgAdmin.strings.useThisImage },
                 multiple: false,
                 library: { type: 'image' }
             });
@@ -524,6 +524,40 @@
     const ArticleGenerator = {
         init: function() {
             this.bindEvents();
+            this.resumeJob();
+        },
+
+        // Retomar un trabajo en curso si el usuario salió de la página y volvió
+        resumeJob: function() {
+            const jobId = AICGJob.recall('article');
+            if (!jobId) {
+                return;
+            }
+            $('#aicg-article-form').hide();
+            $('#aicg-result-area, #aicg-error-area').hide();
+            $('#aicg-progress-area').show();
+            this.resetProgress();
+            this.updateProgress(aicgAdmin.strings.resuming, 2);
+            this.trackJob(jobId);
+        },
+
+        trackJob: function(jobId) {
+            const self = this;
+            AICGJob.remember('article', jobId);
+            AICGJob.poll(jobId, {
+                onProgress: function(state) {
+                    self.updateProgress(state.message, state.percent);
+                },
+                onDone: function(state) {
+                    AICGJob.forget('article');
+                    self.updateProgress(state.message, 100);
+                    setTimeout(function() { self.showSuccess(state.result); }, 300);
+                },
+                onError: function(message) {
+                    AICGJob.forget('article');
+                    self.showError(message);
+                }
+            });
         },
 
         bindEvents: function() {
@@ -553,6 +587,9 @@
 
         // Validación cliente antes de enviar
         validate: function(form) {
+            if (form.find('[name="topic_type"]').val() === 'custom' && !$.trim(form.find('[name="custom_topic"]').val())) {
+                return aicgAdmin.strings.topicRequired;
+            }
             const min = parseInt(form.find('[name="min_words"]').val(), 10);
             const max = parseInt(form.find('[name="max_words"]').val(), 10);
             if (!isNaN(min) && !isNaN(max) && max < min) {
@@ -569,6 +606,10 @@
             const validationError = this.validate(form);
             if (validationError) {
                 window.alert(validationError);
+                return;
+            }
+
+            if (form.find('[name="post_status"]').val() === 'publish' && !window.confirm(aicgAdmin.strings.confirmPublish)) {
                 return;
             }
 
@@ -603,18 +644,7 @@
                 contentType: false,
                 success: function(response) {
                     if (response.success && response.data.job_id) {
-                        AICGJob.poll(response.data.job_id, {
-                            onProgress: function(state) {
-                                self.updateProgress(state.message, state.percent);
-                            },
-                            onDone: function(state) {
-                                self.updateProgress(state.message, 100);
-                                setTimeout(function() { self.showSuccess(state.result); }, 300);
-                            },
-                            onError: function(message) {
-                                self.showError(message);
-                            }
-                        });
+                        self.trackJob(response.data.job_id);
                     } else {
                         self.showError(response.data || aicgAdmin.strings.error);
                     }
@@ -678,6 +708,39 @@
     const NewsGenerator = {
         init: function() {
             this.bindEvents();
+            this.resumeJob();
+        },
+
+        resumeJob: function() {
+            const jobId = AICGJob.recall('news');
+            if (!jobId) {
+                return;
+            }
+            $('#aicg-news-form').hide();
+            $('#aicg-news-result-area, #aicg-news-error-area').hide();
+            $('#aicg-news-progress-area').show();
+            this.resetProgress();
+            this.updateProgress(aicgAdmin.strings.resuming, 2);
+            this.trackJob(jobId);
+        },
+
+        trackJob: function(jobId) {
+            const self = this;
+            AICGJob.remember('news', jobId);
+            AICGJob.poll(jobId, {
+                onProgress: function(state) {
+                    self.updateProgress(state.message, state.percent);
+                },
+                onDone: function(state) {
+                    AICGJob.forget('news');
+                    self.updateProgress(state.message, 100);
+                    setTimeout(function() { self.showSuccess(state.result); }, 300);
+                },
+                onError: function(message) {
+                    AICGJob.forget('news');
+                    self.showError(message);
+                }
+            });
         },
 
         bindEvents: function() {
@@ -700,6 +763,16 @@
             e.preventDefault();
 
             const form = $('#aicg-news-form');
+
+            if (!form.find('.aicg-topic-checkbox:checked').length) {
+                window.alert(aicgAdmin.strings.selectTopic);
+                return;
+            }
+
+            if (form.find('[name="post_status"]').val() === 'publish' && !window.confirm(aicgAdmin.strings.confirmPublish)) {
+                return;
+            }
+
             const formData = new FormData(form[0]);
             formData.append('action', 'aicg_generate_news');
             formData.append('nonce', aicgAdmin.nonce);
@@ -726,18 +799,7 @@
                 contentType: false,
                 success: function(response) {
                     if (response.success && response.data.job_id) {
-                        AICGJob.poll(response.data.job_id, {
-                            onProgress: function(state) {
-                                self.updateProgress(state.message, state.percent);
-                            },
-                            onDone: function(state) {
-                                self.updateProgress(state.message, 100);
-                                setTimeout(function() { self.showSuccess(state.result); }, 300);
-                            },
-                            onError: function(message) {
-                                self.showError(message);
-                            }
-                        });
+                        self.trackJob(response.data.job_id);
                     } else {
                         self.showError(response.data || aicgAdmin.strings.error);
                     }
@@ -782,24 +844,26 @@
             $('#aicg-edit-news-post').attr('href', data.edit_url);
 
             // Build detailed stats HTML
+            const s = aicgAdmin.strings;
+            const esc = AICGJob.escapeHtml;
             let statsHtml = `
                 <div style="margin-bottom: 15px;">
-                    <p><strong>Total noticias procesadas:</strong> ${data.news_count}</p>
-                    <p><strong>Tokens:</strong> ${data.tokens_used} | <strong>Costo:</strong> $${data.cost}</p>
+                    <p><strong>${esc(s.totalNews)}:</strong> ${parseInt(data.news_count || 0, 10)}</p>
+                    <p><strong>${esc(s.tokens)}:</strong> ${esc(data.tokens_used)} | <strong>${esc(s.cost)}:</strong> $${esc(data.cost)}</p>
                 </div>
             `;
 
             // Show details per section if available
             if (data.topics_details && data.topics_details.length > 0) {
                 statsHtml += `<div style="border-top: 1px solid #ddd; padding-top: 15px;">
-                    <strong>Detalle por sección:</strong>
+                    <strong>${esc(s.sectionDetails)}:</strong>
                     <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
                         <thead>
                             <tr style="background: #f5f5f5;">
-                                <th style="padding: 8px; text-align: left; border-bottom: 1px solid #ddd;">Sección</th>
-                                <th style="padding: 8px; text-align: center; border-bottom: 1px solid #ddd;">Fuentes</th>
-                                <th style="padding: 8px; text-align: center; border-bottom: 1px solid #ddd;">Imágenes</th>
-                                <th style="padding: 8px; text-align: left; border-bottom: 1px solid #ddd;">Estado</th>
+                                <th style="padding: 8px; text-align: left; border-bottom: 1px solid #ddd;">${esc(s.colSection)}</th>
+                                <th style="padding: 8px; text-align: center; border-bottom: 1px solid #ddd;">${esc(s.colSources)}</th>
+                                <th style="padding: 8px; text-align: center; border-bottom: 1px solid #ddd;">${esc(s.colImages)}</th>
+                                <th style="padding: 8px; text-align: left; border-bottom: 1px solid #ddd;">${esc(s.colStatus)}</th>
                             </tr>
                         </thead>
                         <tbody>`;
@@ -811,19 +875,19 @@
 
                     if (topic.status === 'success') {
                         statusIcon = '✓';
-                        statusText = 'Procesado';
+                        statusText = s.statusProcessed;
                         rowStyle = 'color: #155724;';
                     } else if (topic.status === 'no_news') {
                         statusIcon = '⚠';
-                        statusText = topic.message || 'Sin noticias';
+                        statusText = topic.message || s.statusNoNews;
                         rowStyle = 'color: #856404; background: #fff3cd;';
                     } else if (topic.status === 'error') {
                         statusIcon = '✗';
-                        statusText = topic.message ? 'Error: ' + topic.message : 'Error';
+                        statusText = topic.message ? s.error + ': ' + topic.message : s.error;
                         rowStyle = 'color: #721c24; background: #f8d7da;';
                     } else {
                         statusIcon = '○';
-                        statusText = topic.message || 'Pendiente';
+                        statusText = topic.message || s.statusPending;
                         rowStyle = 'color: #666;';
                     }
 
@@ -831,11 +895,11 @@
                     if (topic.images_count > 0) {
                         let sourceLabel = '';
                         if (topic.images_source === 'og') {
-                            sourceLabel = ' (de fuentes)';
+                            sourceLabel = ' (' + s.imageFromSources + ')';
                         } else if (topic.images_source === 'static') {
-                            sourceLabel = ' (estática)';
+                            sourceLabel = ' (' + s.imageStatic + ')';
                         } else if (topic.images_source === 'generated') {
-                            sourceLabel = ' (generada)';
+                            sourceLabel = ' (' + s.imageGenerated + ')';
                         }
                         imagesInfo = topic.images_count + sourceLabel;
                     }
@@ -869,6 +933,63 @@
     };
 
     /**
+     * Dashboard: confirmación y progreso de "Ejecutar ahora"
+     */
+    const Dashboard = {
+        init: function() {
+            $(document).on('click', '.aicg-run-now', function(e) {
+                if (!window.confirm(aicgAdmin.strings.confirmRunNow)) {
+                    e.preventDefault();
+                }
+            });
+
+            const $notice = $('.aicg-run-now-progress');
+            if ($notice.length) {
+                this.track($notice);
+            }
+        },
+
+        track: function($notice) {
+            const $message = $notice.find('.aicg-run-now-message');
+            const $fill = $notice.find('.aicg-progress-fill');
+
+            // Quitar los parámetros de la URL para que recargar no repita el aviso
+            if (window.history && window.history.replaceState) {
+                const url = new URL(window.location.href);
+                url.searchParams.delete('aicg_ran');
+                url.searchParams.delete('aicg_job');
+                window.history.replaceState(null, '', url.toString());
+            }
+
+            AICGJob.poll($notice.data('job-id'), {
+                onProgress: function(state) {
+                    $fill.css('width', state.percent + '%');
+                    $message.find('.aicg-run-now-text').text(state.message);
+                },
+                onDone: function(state) {
+                    const result = state.result || {};
+                    $notice.removeClass('notice-info').addClass('notice-success');
+                    $fill.css('width', '100%');
+                    $message.empty().text((result.message || aicgAdmin.strings.success) + ' ');
+                    if (result.view_url) {
+                        $('<a target="_blank">').attr('href', result.view_url).text(aicgAdmin.strings.viewPost).appendTo($message);
+                        $message.append(' | ');
+                    }
+                    if (result.edit_url) {
+                        $('<a target="_blank">').attr('href', result.edit_url).text(aicgAdmin.strings.editPost).appendTo($message);
+                    }
+                },
+                onError: function(message) {
+                    $notice.removeClass('notice-info').addClass('notice-error');
+                    $notice.find('.aicg-progress-bar').remove();
+                    $message.empty().text(message + ' ');
+                    $('<a>').attr('href', aicgAdmin.historyUrl).text(aicgAdmin.strings.viewHistory).appendTo($message);
+                }
+            });
+        }
+    };
+
+    /**
      * Polling del estado de un trabajo en segundo plano
      */
     const AICGJob = {
@@ -878,6 +999,24 @@
 
         escapeHtml: function(str) {
             return $('<div>').text(str == null ? '' : String(str)).html();
+        },
+
+        // Recordar el trabajo en curso (por pestaña del navegador) para poder
+        // retomarlo si el usuario sale de la página antes de que termine
+        storageKey: function(type) {
+            return 'aicg_job_' + type;
+        },
+
+        remember: function(type, jobId) {
+            try { window.sessionStorage.setItem(this.storageKey(type), jobId); } catch (e) { /* almacenamiento no disponible */ }
+        },
+
+        recall: function(type) {
+            try { return window.sessionStorage.getItem(this.storageKey(type)); } catch (e) { return null; }
+        },
+
+        forget: function(type) {
+            try { window.sessionStorage.removeItem(this.storageKey(type)); } catch (e) { /* almacenamiento no disponible */ }
         },
 
         poll: function(jobId, callbacks) {
@@ -947,6 +1086,10 @@
 
         if ($('.aicg-generate-news').length) {
             NewsGenerator.init();
+        }
+
+        if ($('.aicg-dashboard').length) {
+            Dashboard.init();
         }
     });
 

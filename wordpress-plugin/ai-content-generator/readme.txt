@@ -4,7 +4,7 @@ Tags: ai, content, generator, news, openai
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.10.6
+Stable tag: 2.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -90,6 +90,19 @@ It relies on WP-Cron, which is enabled by default. Generation runs in the backgr
 
 == Changelog ==
 
+= 2.11.0 =
+* Internationalization: the interface source language is now English, with a bundled Spanish translation (languages/). Any Spanish locale (es_MX, es_AR, ...) falls back to es_ES; a .pot template is included for new translations
+* Note: headings inserted into news digests ("Daily Summary", source tooltips, the digest title) follow the site language
+* Dashboard: "Run now" asks for confirmation and shows live progress, with links to the generated post or to the History on error
+* Leaving the Generate Article/News page no longer loses track of a running job: returning to the page resumes the progress view
+* Recent activity on the Dashboard shows the success/error status and the post title (or "post deleted")
+* Generate Article: warning and custom-topic default when no topics are configured, clearer category option, custom-topic validation
+* Generate News: at least one topic must be selected (an empty selection used to silently include all topics)
+* Confirmation before generating content with status "Published"
+* Error screens include a "View History" button
+* Numbers and costs are formatted according to the site locale
+* Remaining hardcoded Spanish strings in the admin JavaScript are now translatable
+
 = 2.10.6 =
 * Settings: saving now returns to the tab you were on instead of always jumping back to the first tab
 * Dashboard: schedule frequencies are shown as readable labels ("Diario", "Dos veces al día"...) instead of internal keys (daily, twicedaily)
@@ -158,6 +171,9 @@ It relies on WP-Cron, which is enabled by default. Generation runs in the backgr
 
 == Upgrade Notice ==
 
+= 2.11.0 =
+The admin interface is now in English by default, with a bundled Spanish translation that loads automatically on Spanish-language sites.
+
 = 2.10.2 =
 WordPress Plugin Check compliance and English readme. The history table migrates automatically.
 
@@ -177,4 +193,4 @@ The plugin stores locally:
 * Generation history
 * Used news URLs
 
-Note: the plugin's user interface is currently in Spanish.
+The interface is in English and includes a Spanish translation, used automatically for any Spanish locale.

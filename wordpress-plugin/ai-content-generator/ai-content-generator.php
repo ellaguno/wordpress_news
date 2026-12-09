@@ -2,8 +2,8 @@
 /**
  * Plugin Name: AI Content Generator
  * Plugin URI: https://github.com/sesolibre/ai-content-generator
- * Description: Genera artículos y resúmenes de noticias usando múltiples proveedores de IA (OpenAI, Anthropic, DeepSeek, OpenRouter)
- * Version: 2.10.6
+ * Description: Generate articles and news digests using multiple AI providers (OpenAI, Anthropic, DeepSeek, OpenRouter).
+ * Version: 2.11.0
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author: Eduardo Llaguno
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Constantes del plugin
-define('AICG_VERSION', '2.10.6');
+define('AICG_VERSION', '2.11.0');
 define('AICG_DB_VERSION', '3');
 define('AICG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('AICG_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -372,3 +372,28 @@ function aicg_init() {
 
 // Iniciar el plugin
 add_action('plugins_loaded', 'aicg_init');
+
+/**
+ * Cargar las traducciones incluidas en /languages.
+ *
+ * Las cadenas fuente están en inglés. WordPress solo carga automáticamente
+ * traducciones de wp-content/languages (paquetes de wordpress.org), así que
+ * se cargan aquí las que trae el plugin. Cualquier variante de español
+ * (es_MX, es_AR, ...) sin archivo propio usa la traducción es_ES.
+ */
+function aicg_load_translations() {
+    $locale = determine_locale();
+    $candidates = array($locale);
+    if ($locale === 'es' || strpos($locale, 'es_') === 0) {
+        $candidates[] = 'es_ES';
+    }
+
+    foreach ($candidates as $candidate) {
+        $mofile = AICG_PLUGIN_DIR . 'languages/ai-content-generator-' . $candidate . '.mo';
+        if (file_exists($mofile)) {
+            load_textdomain('ai-content-generator', $mofile, $candidate);
+            return;
+        }
+    }
+}
+add_action('init', 'aicg_load_translations', 0);

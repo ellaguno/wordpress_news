@@ -88,14 +88,14 @@ class AICG_Article_Generator {
         }
 
         if (!$this->provider->is_configured()) {
-            return new WP_Error('provider_not_configured', __('Proveedor de IA no configurado', 'ai-content-generator'));
+            return new WP_Error('provider_not_configured', __('AI provider not configured', 'ai-content-generator'));
         }
 
         // Validar tema
         if (empty($args['topic'])) {
             $topics = get_option('aicg_article_topics', array());
             if (empty($topics)) {
-                return new WP_Error('no_topic', __('No se especificó tema y no hay temas configurados', 'ai-content-generator'));
+                return new WP_Error('no_topic', __('No topic was specified and no topics are configured', 'ai-content-generator'));
             }
             $args['topic'] = $topics[array_rand($topics)];
         }
@@ -112,7 +112,7 @@ class AICG_Article_Generator {
 
         try {
             // Paso 1: Generar título
-            do_action('aicg_progress', 15, __('Generando título...', 'ai-content-generator'));
+            do_action('aicg_progress', 15, __('Generating title...', 'ai-content-generator'));
             $title_result = $this->generate_title($args['topic'], $args['temperature']);
             if (is_wp_error($title_result)) {
                 // Si el modelo no devolvió título, continuar: se intentará
@@ -130,7 +130,7 @@ class AICG_Article_Generator {
             // Paso 2: Generar contenido (si no hay título, usar el tema como
             // título de trabajo para el prompt)
             $working_title = $result['title'] !== '' ? $result['title'] : $args['topic'];
-            do_action('aicg_progress', 35, __('Escribiendo contenido...', 'ai-content-generator'));
+            do_action('aicg_progress', 35, __('Writing content...', 'ai-content-generator'));
             $content_result = $this->generate_content(
                 $args['topic'],
                 $working_title,
@@ -168,7 +168,7 @@ class AICG_Article_Generator {
 
             // Paso 3: Generar imagen (opcional)
             if ($args['generate_image']) {
-                do_action('aicg_progress', 65, __('Generando imagen...', 'ai-content-generator'));
+                do_action('aicg_progress', 65, __('Generating image...', 'ai-content-generator'));
                 $image_result = $this->generate_and_upload_image($result['title'], $args['topic']);
                 if (!is_wp_error($image_result)) {
                     $result['image_id'] = $image_result['attachment_id'];
@@ -177,7 +177,7 @@ class AICG_Article_Generator {
             }
 
             // Paso 4: Crear post en WordPress
-            do_action('aicg_progress', 90, __('Publicando...', 'ai-content-generator'));
+            do_action('aicg_progress', 90, __('Publishing...', 'ai-content-generator'));
             $post_result = $this->create_post($result, $args);
             if (is_wp_error($post_result)) {
                 return $post_result;
@@ -435,7 +435,7 @@ Escribe directamente el contenido HTML sin explicaciones adicionales.',
         }
 
         if (empty($post_id)) {
-            return new WP_Error('post_creation_failed', __('No se pudo crear el post en WordPress', 'ai-content-generator'));
+            return new WP_Error('post_creation_failed', __('Could not create the post in WordPress', 'ai-content-generator'));
         }
 
         // Asignar imagen destacada

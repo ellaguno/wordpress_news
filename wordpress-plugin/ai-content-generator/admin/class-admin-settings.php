@@ -42,8 +42,8 @@ class AICG_Admin_Settings {
 
         add_submenu_page(
             'aicg-dashboard',
-            __('Generar Artículo', 'ai-content-generator'),
-            __('Generar Artículo', 'ai-content-generator'),
+            __('Generate Article', 'ai-content-generator'),
+            __('Generate Article', 'ai-content-generator'),
             'manage_options',
             'aicg-generate-article',
             array($this, 'render_generate_article_page')
@@ -51,8 +51,8 @@ class AICG_Admin_Settings {
 
         add_submenu_page(
             'aicg-dashboard',
-            __('Generar Noticias', 'ai-content-generator'),
-            __('Generar Noticias', 'ai-content-generator'),
+            __('Generate News', 'ai-content-generator'),
+            __('Generate News', 'ai-content-generator'),
             'manage_options',
             'aicg-generate-news',
             array($this, 'render_generate_news_page')
@@ -60,8 +60,8 @@ class AICG_Admin_Settings {
 
         add_submenu_page(
             'aicg-dashboard',
-            __('Configuración', 'ai-content-generator'),
-            __('Configuración', 'ai-content-generator'),
+            __('Settings', 'ai-content-generator'),
+            __('Settings', 'ai-content-generator'),
             'manage_options',
             'aicg-settings',
             array($this, 'render_settings_page')
@@ -69,8 +69,8 @@ class AICG_Admin_Settings {
 
         add_submenu_page(
             'aicg-dashboard',
-            __('Historial', 'ai-content-generator'),
-            __('Historial', 'ai-content-generator'),
+            __('History', 'ai-content-generator'),
+            __('History', 'ai-content-generator'),
             'manage_options',
             'aicg-history',
             array($this, 'render_history_page')
@@ -131,9 +131,9 @@ class AICG_Admin_Settings {
 
         // Artículos
         $article_settings = array(
-            'aicg_article_min_words' => array('label' => __('Mínimo de palabras', 'ai-content-generator'), 'default' => 1500),
-            'aicg_article_max_words' => array('label' => __('Máximo de palabras', 'ai-content-generator'), 'default' => 2000),
-            'aicg_article_sections' => array('label' => __('Número de secciones', 'ai-content-generator'), 'default' => 4)
+            'aicg_article_min_words' => array('label' => __('Minimum words', 'ai-content-generator'), 'default' => 1500),
+            'aicg_article_max_words' => array('label' => __('Maximum words', 'ai-content-generator'), 'default' => 2000),
+            'aicg_article_sections' => array('label' => __('Number of sections', 'ai-content-generator'), 'default' => 4)
         );
 
         foreach ($article_settings as $key => $config) {
@@ -545,7 +545,7 @@ class AICG_Admin_Settings {
         check_ajax_referer('aicg_admin_nonce', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Sin permisos suficientes', 'ai-content-generator'));
+            wp_send_json_error(__('Insufficient permissions', 'ai-content-generator'));
         }
 
         $provider_name = sanitize_text_field(wp_unslash($_POST['provider'] ?? ''));
@@ -571,7 +571,7 @@ class AICG_Admin_Settings {
         check_ajax_referer('aicg_admin_nonce', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Sin permisos suficientes', 'ai-content-generator'));
+            wp_send_json_error(__('Insufficient permissions', 'ai-content-generator'));
         }
 
         $provider_name = sanitize_text_field(wp_unslash($_POST['provider'] ?? ''));
