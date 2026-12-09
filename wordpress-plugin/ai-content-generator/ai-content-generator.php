@@ -3,7 +3,7 @@
  * Plugin Name: AI Content Generator
  * Plugin URI: https://github.com/sesolibre/ai-content-generator
  * Description: Generate articles and news digests using multiple AI providers (OpenAI, Anthropic, DeepSeek, OpenRouter).
- * Version: 2.11.0
+ * Version: 2.12.0
  * Requires at least: 5.8
  * Requires PHP: 7.4
  * Author: Eduardo Llaguno
@@ -20,7 +20,7 @@ if (!defined('ABSPATH')) {
 }
 
 // Constantes del plugin
-define('AICG_VERSION', '2.11.0');
+define('AICG_VERSION', '2.12.0');
 define('AICG_DB_VERSION', '3');
 define('AICG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('AICG_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -168,7 +168,6 @@ final class AI_Content_Generator {
             add_action('wp_ajax_aicg_generate_news', array($admin_dashboard, 'ajax_generate_news'));
             add_action('wp_ajax_aicg_job_status', array($admin_dashboard, 'ajax_job_status'));
             add_action('wp_ajax_aicg_test_provider', array($admin_settings, 'ajax_test_provider'));
-            add_action('wp_ajax_aicg_fetch_models', array($admin_settings, 'ajax_fetch_models'));
 
             // Limpiar errores de cron desde el dashboard
             add_action('admin_post_aicg_clear_cron_errors', array($admin_dashboard, 'handle_clear_cron_errors'));
@@ -391,7 +390,10 @@ function aicg_load_translations() {
     foreach ($candidates as $candidate) {
         $mofile = AICG_PLUGIN_DIR . 'languages/ai-content-generator-' . $candidate . '.mo';
         if (file_exists($mofile)) {
-            load_textdomain('ai-content-generator', $mofile, $candidate);
+            // Se registra bajo el locale activo (no el del archivo): desde WP 6.5
+            // las traducciones se buscan por locale, y cargar es_ES en un sitio
+            // es_MX las dejaría invisibles.
+            load_textdomain('ai-content-generator', $mofile, $locale);
             return;
         }
     }

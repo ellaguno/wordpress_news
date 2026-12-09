@@ -23,12 +23,21 @@ class AICG_Anthropic_Provider extends AICG_AI_Provider_Base {
     private $api_version = '2023-06-01';
 
     /**
+     * Header anthropic-beta para la petición en curso (vacío = ninguno)
+     *
+     * @var string
+     */
+    private $beta_header = '';
+
+    /**
      * Constructor
      */
     public function __construct() {
         $api_key = get_option('aicg_anthropic_api_key', '');
         parent::__construct($api_key);
         $this->api_base_url = 'https://api.anthropic.com/v1';
+        // Los modelos con razonamiento tardan más en responder textos largos
+        $this->timeout = 300;
     }
 
     /**
@@ -46,56 +55,94 @@ class AICG_Anthropic_Provider extends AICG_AI_Provider_Base {
      * @return array
      */
     protected function get_headers() {
-        return array(
+        $headers = array(
             'Content-Type' => 'application/json',
             'x-api-key' => $this->api_key,
             'anthropic-version' => $this->api_version
         );
+        if ($this->beta_header !== '') {
+            $headers['anthropic-beta'] = $this->beta_header;
+        }
+        return $headers;
     }
 
     /**
-     * Obtener modelos disponibles
+     * Modelo por defecto cuando no hay uno de Anthropic configurado (o el
+     * configurado ya fue retirado por Anthropic).
+     */
+    const DEFAULT_MODEL = 'claude-opus-5-5';
+
+    /**
+     * Modelos que aceptan el parámetro server-side "fallbacks" (si el
+     * clasificador de seguridad rechaza la petición, Anthropic la reintenta
+     * automáticamente con otro modelo en lugar de devolver un rechazo).
+     *
+     * @var string[]
+     */
+    private static $fallback_models = array('claude-opus-5-5', 'claude-opus-5', 'claude-sonnet-5-5');
+
+    /**
+     * Obtener modelos disponibles (catálogo curado; costos por 1K tokens)
      *
      * @return array
      */
     public function get_available_models() {
         return array(
-            'claude-sonnet-4-20250514' => array(
-                'name' => 'Claude Sonnet 4',
-                'description' => 'El modelo más reciente y equilibrado de Anthropic',
-                'max_tokens' => 200000,
-                'input_cost' => 0.003,
-                'output_cost' => 0.015
+            'claude-opus-5-5' => array(
+                'name' => 'Claude Opus 5.5',
+                'description' => 'El modelo más capaz para redacción de alta calidad',
+                'max_tokens' => 1000000,
+                'input_cost' => 0.004,
+                'output_cost' => 0.02
             ),
-            'claude-3-5-sonnet-20241022' => array(
-                'name' => 'Claude 3.5 Sonnet',
-                'description' => 'Excelente balance entre capacidad y velocidad',
-                'max_tokens' => 200000,
-                'input_cost' => 0.003,
-                'output_cost' => 0.015
+            'claude-sonnet-5-5' => array(
+                'name' => 'Claude Sonnet 5.5',
+                'description' => 'Equilibrio entre calidad, velocidad y costo',
+                'max_tokens' => 1000000,
+                'input_cost' => 0.002,
+                'output_cost' => 0.01
             ),
-            'claude-3-5-haiku-20241022' => array(
-                'name' => 'Claude 3.5 Haiku',
-                'description' => 'Modelo rápido y económico',
+            'claude-haiku-5-5' => array(
+                'name' => 'Claude Haiku 5.5',
+                'description' => 'El más rápido y económico',
+                'max_tokens' => 1000000,
+                'input_cost' => 0.0001,
+                'output_cost' => 0.0005
+            ),
+            'claude-opus-5' => array(
+                'name' => 'Claude Opus 5',
+                'description' => 'Generación anterior de Opus',
+                'max_tokens' => 1000000,
+                'input_cost' => 0.005,
+                'output_cost' => 0.025
+            ),
+            'claude-sonnet-5' => array(
+                'name' => 'Claude Sonnet 5',
+                'description' => 'Generación anterior de Sonnet',
+                'max_tokens' => 1000000,
+                'input_cost' => 0.002,
+                'output_cost' => 0.01
+            ),
+            'claude-haiku-4-5' => array(
+                'name' => 'Claude Haiku 4.5',
+                'description' => 'Generación anterior de Haiku',
                 'max_tokens' => 200000,
                 'input_cost' => 0.001,
                 'output_cost' => 0.005
-            ),
-            'claude-3-opus-20240229' => array(
-                'name' => 'Claude 3 Opus',
-                'description' => 'Modelo más potente para tareas complejas',
-                'max_tokens' => 200000,
-                'input_cost' => 0.015,
-                'output_cost' => 0.075
-            ),
-            'claude-3-haiku-20240307' => array(
-                'name' => 'Claude 3 Haiku',
-                'description' => 'El más rápido y económico',
-                'max_tokens' => 200000,
-                'input_cost' => 0.00025,
-                'output_cost' => 0.00125
             )
         );
+    }
+
+    /**
+     * ¿El modelo ya fue retirado por Anthropic? (Claude 3.x y los Claude 4
+     * de mayo de 2025, retirados el 2026-06-15.)
+     *
+     * @param string $model
+     * @return bool
+     */
+    public static function is_retired_model($model) {
+        return strpos($model, 'claude-3') === 0
+            || in_array($model, array('claude-sonnet-4-20250514', 'claude-opus-4-20250514'), true);
     }
 
     /**
@@ -122,24 +169,32 @@ class AICG_Anthropic_Provider extends AICG_AI_Provider_Base {
      * @param string $fallback
      * @return string
      */
-    public function get_default_text_model($pattern = 'claude', $fallback = 'claude-sonnet-4-20250514') {
-        return parent::get_default_text_model($pattern, $fallback);
+    public function get_default_text_model($pattern = 'claude', $fallback = self::DEFAULT_MODEL) {
+        $model = parent::get_default_text_model($pattern, $fallback);
+        // Un modelo retirado guardado en la configuración haría fallar todas
+        // las generaciones; se usa el modelo por defecto en su lugar.
+        return self::is_retired_model($model) ? $fallback : $model;
     }
 
     public function generate_text($prompt, $options = array()) {
         $defaults = array(
             'model' => $this->get_default_text_model(),
-            'temperature' => 0.7,
             'max_tokens' => 4000,
             'system_message' => 'Eres un escritor experto que genera contenido de alta calidad en español.'
         );
 
         $options = wp_parse_args($options, $defaults);
 
+        // Los modelos Claude actuales razonan antes de responder y ese
+        // razonamiento consume max_tokens; con presupuestos pequeños la
+        // respuesta llega vacía. max_tokens es solo un tope (se cobra lo usado).
+        $max_tokens = max(16000, (int) $options['max_tokens']);
+
+        // Nota: no se envía "temperature": los modelos Claude actuales la
+        // rechazan con error 400.
         $body = array(
             'model' => $options['model'],
-            'max_tokens' => (int) $options['max_tokens'],
-            'temperature' => (float) $options['temperature'],
+            'max_tokens' => $max_tokens,
             'system' => $options['system_message'],
             'messages' => array(
                 array(
@@ -149,14 +204,33 @@ class AICG_Anthropic_Provider extends AICG_AI_Provider_Base {
             )
         );
 
+        $this->beta_header = '';
+        if (in_array($options['model'], self::$fallback_models, true)) {
+            $this->beta_header = 'server-side-fallback-2026-07-01';
+            $body['fallbacks'] = 'default';
+        }
+
         $response = $this->make_request('/messages', $body);
+        $this->beta_header = '';
 
         if (is_wp_error($response)) {
             return $response;
         }
 
-        if (!isset($response['content'][0]['text'])) {
+        if (isset($response['stop_reason']) && $response['stop_reason'] === 'refusal') {
+            return new WP_Error('refusal', __('Anthropic declined to generate this content (safety filter). Try rephrasing the topic.', 'ai-content-generator'));
+        }
+
+        if (!isset($response['content']) || !is_array($response['content'])) {
             return new WP_Error('invalid_response', __('Invalid response from Anthropic', 'ai-content-generator'));
+        }
+
+        // La respuesta puede incluir bloques "thinking" antes del texto
+        $text = '';
+        foreach ($response['content'] as $block) {
+            if (isset($block['type'], $block['text']) && $block['type'] === 'text') {
+                $text .= $block['text'];
+            }
         }
 
         $usage = isset($response['usage']) ? array(
@@ -169,14 +243,16 @@ class AICG_Anthropic_Provider extends AICG_AI_Provider_Base {
             'total_tokens' => 0
         );
 
+        $model_used = isset($response['model']) ? $response['model'] : $options['model'];
+
         return array(
-            'content' => $response['content'][0]['text'],
+            'content' => $text,
             'usage' => $usage,
-            'model' => $options['model'],
+            'model' => $model_used,
             'cost' => $this->estimate_cost(
                 $usage['prompt_tokens'],
                 $usage['completion_tokens'],
-                $options['model']
+                $model_used
             )
         );
     }

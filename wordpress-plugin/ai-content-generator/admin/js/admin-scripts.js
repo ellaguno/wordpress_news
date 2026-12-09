@@ -76,9 +76,6 @@
 
             // Toggle image sources visibility
             $(document).on('change', '#aicg_news_generate_image', this.toggleImageSources);
-
-            // Cargar modelos del proveedor seleccionado
-            $(document).on('click', '#aicg-load-models', this.loadModels);
         },
 
         initUnsavedWarning: function() {
@@ -104,45 +101,6 @@
             });
         },
 
-        loadModels: function(e) {
-            e.preventDefault();
-            const btn = $(this);
-            const provider = $('#aicg_text_provider').val();
-            const resultSpan = $('#aicg-load-models-result');
-
-            btn.prop('disabled', true);
-            resultSpan.removeClass('success error').text(aicgAdmin.strings.loadingModels);
-
-            $.ajax({
-                url: aicgAdmin.ajaxUrl,
-                type: 'POST',
-                data: {
-                    action: 'aicg_fetch_models',
-                    provider: provider,
-                    nonce: aicgAdmin.nonce
-                },
-                success: function(response) {
-                    if (response.success && response.data.models) {
-                        const datalist = $('#aicg_default_model_list').empty();
-                        response.data.models.forEach(function(model) {
-                            $('<option>').attr('value', model.id).text(model.name).appendTo(datalist);
-                        });
-                        resultSpan.addClass('success').text(
-                            '✓ ' + response.data.models.length + ' ' + aicgAdmin.strings.modelsLoaded
-                        );
-                    } else {
-                        resultSpan.addClass('error').text('✗ ' + (response.data || aicgAdmin.strings.error));
-                    }
-                },
-                error: function() {
-                    resultSpan.addClass('error').text('✗ ' + aicgAdmin.strings.error);
-                },
-                complete: function() {
-                    btn.prop('disabled', false);
-                }
-            });
-        },
-
         initTabs: function() {
             // Check for hash in URL
             const hash = window.location.hash;
@@ -153,19 +111,59 @@
 
         initModelSuggestions: function() {
             const providerSelect = $('#aicg_text_provider');
-            if (providerSelect.length) {
-                this.updateModelSuggestions(providerSelect.val());
-                providerSelect.on('change', (e) => {
-                    this.updateModelSuggestions($(e.target).val());
-                });
+            const modelSelect = $('#aicg_default_model_select');
+            const modelInput = $('#aicg_default_model');
+            if (!providerSelect.length || !modelSelect.length) {
+                return;
             }
-        },
 
-        updateModelSuggestions: function(provider) {
-            // Ocultar todas las sugerencias
-            $('#aicg-model-suggestions p').hide();
-            // Mostrar solo la del proveedor seleccionado
-            $(`#aicg-model-suggestions p[data-provider="${provider}"]`).show();
+            const catalog = modelSelect.data('catalog') || {};
+            const customLabel = modelSelect.data('custom-label');
+            const CUSTOM = '__custom__';
+
+            // Rellena el combo con los modelos del proveedor. keepValue=true
+            // conserva el modelo guardado (carga inicial); al cambiar de
+            // proveedor se elige el primer modelo recomendado.
+            const render = function(provider, keepValue) {
+                const models = catalog[provider] || [];
+                const current = modelInput.val();
+                modelSelect.empty();
+                models.forEach(function(model) {
+                    const label = model.name === model.id ? model.id : model.name + ' (' + model.id + ')';
+                    $('<option>').val(model.id).text(label).appendTo(modelSelect);
+                });
+                $('<option>').val(CUSTOM).text(customLabel).appendTo(modelSelect);
+
+                const known = models.some(function(model) { return model.id === current; });
+                if (known) {
+                    modelSelect.val(current);
+                    modelInput.hide();
+                } else if (keepValue && current) {
+                    modelSelect.val(CUSTOM);
+                    modelInput.show();
+                } else if (models.length) {
+                    modelSelect.val(models[0].id);
+                    modelInput.val(models[0].id).hide();
+                } else {
+                    modelSelect.val(CUSTOM);
+                    modelInput.show();
+                }
+            };
+
+            modelSelect.on('change', function() {
+                const value = $(this).val();
+                if (value === CUSTOM) {
+                    modelInput.show().trigger('focus');
+                } else {
+                    modelInput.val(value).hide();
+                }
+            });
+
+            providerSelect.on('change', function() {
+                render($(this).val(), false);
+            });
+
+            render(providerSelect.val(), true);
         },
 
         initSortableTopics: function() {

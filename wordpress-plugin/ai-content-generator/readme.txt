@@ -4,7 +4,7 @@ Tags: ai, content, generator, news, openai
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.11.0
+Stable tag: 2.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ AI Content Generator is a WordPress plugin that automates content generation usi
 
 * **Multiple AI providers:**
   * OpenAI (GPT-4o, GPT-3.5, DALL-E 3)
-  * Anthropic (Claude Sonnet 4, Claude 3.5, Claude Haiku)
+  * Anthropic (Claude Opus 5.5, Sonnet 5.5, Haiku 5.5)
   * DeepSeek (DeepSeek Chat, DeepSeek Coder, DeepSeek R1)
   * OpenRouter (access to 100+ models)
 
@@ -61,7 +61,7 @@ AI Content Generator is a WordPress plugin that automates content generation usi
 The plugin is free, but the AI APIs have costs. Costs vary by provider:
 
 * OpenAI GPT-4o: ~$0.005/1K input tokens, ~$0.015/1K output tokens
-* Anthropic Claude: ~$0.003/1K input tokens, ~$0.015/1K output tokens
+* Anthropic Claude: from ~$0.0001/1K input tokens (Haiku 5.5) to ~$0.004/1K input, ~$0.02/1K output (Opus 5.5)
 * DeepSeek: ~$0.00014/1K tokens (very economical)
 
 = Can I use multiple providers? =
@@ -89,6 +89,13 @@ It relies on WP-Cron, which is enabled by default. Generation runs in the backgr
 5. Generation history
 
 == Changelog ==
+
+= 2.12.0 =
+* News settings: the digest title (with a {date} placeholder) and the headlines summary heading are now editable
+* Fix: on Spanish locales other than es_ES (es_MX, es_AR, ...) the bundled translation was loaded under the wrong locale and the interface and digest headings stayed in English
+* Anthropic: current Claude models (Opus 5.5, Sonnet 5.5, Haiku 5.5, Opus 5, Sonnet 5, Haiku 4.5); the default is now Claude Opus 5.5. Retired models saved in the settings (Claude 3.x, claude-sonnet-4-20250514) are replaced automatically
+* Anthropic: requests no longer send temperature (rejected by current models), read the text after thinking blocks, report safety refusals clearly and enable server-side model fallback on supported models
+* Model settings: the text model is now a drop-down with the recommended models of the selected provider, plus "Other" to type any model ID (replaces the "Load models" button)
 
 = 2.11.0 =
 * Internationalization: the interface source language is now English, with a bundled Spanish translation (languages/). Any Spanish locale (es_MX, es_AR, ...) falls back to es_ES; a .pot template is included for new translations
@@ -170,6 +177,9 @@ It relies on WP-Cron, which is enabled by default. Generation runs in the backgr
 * Complete admin panel
 
 == Upgrade Notice ==
+
+= 2.12.0 =
+Fixes Anthropic generation with retired Claude models, adds editable digest titles and fixes the Spanish translation on es_MX and other Spanish locales.
 
 = 2.11.0 =
 The admin interface is now in English by default, with a bundled Spanish translation that loads automatically on Spanish-language sites.

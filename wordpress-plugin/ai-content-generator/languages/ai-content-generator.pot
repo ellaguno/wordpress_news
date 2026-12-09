@@ -63,18 +63,6 @@ msgid ""
 "background; check the History in a few minutes."
 msgstr ""
 
-#: admin/class-admin-dashboard.php:62
-msgid "Loading..."
-msgstr ""
-
-#: admin/class-admin-dashboard.php:63 admin/views/settings.php:181
-msgid "Load models"
-msgstr ""
-
-#: admin/class-admin-dashboard.php:64
-msgid "models loaded"
-msgstr ""
-
 #: admin/class-admin-dashboard.php:65
 msgid "You have unsaved changes. Are you sure you want to leave?"
 msgstr ""
@@ -1772,4 +1760,28 @@ msgstr ""
 
 #: includes/providers/class-openrouter-provider.php:679
 msgid "No image found in the response"
+msgstr ""
+
+msgid "Digest title"
+msgstr ""
+
+msgid "Title of the generated news post. Use {date} to insert the date. Leave empty to use the default."
+msgstr ""
+
+msgid "Headlines summary heading"
+msgstr ""
+
+msgid "Heading of the top headlines section at the start of the digest. Leave empty to use the default."
+msgstr ""
+
+msgid "Other (enter model ID)..."
+msgstr ""
+
+msgid "Model ID"
+msgstr ""
+
+msgid "Choose one of the recommended models for the selected provider, or \"Other\" to enter any model ID the provider offers."
+msgstr ""
+
+msgid "Anthropic declined to generate this content (safety filter). Try rephrasing the topic."
 msgstr ""

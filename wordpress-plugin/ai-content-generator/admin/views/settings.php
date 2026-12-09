@@ -170,31 +170,36 @@ if (!defined('ABSPATH')) {
                                 <label for="aicg_default_model"><?php esc_html_e('Text Model', 'ai-content-generator'); ?></label>
                             </th>
                             <td>
+                                <?php
+                                // Catálogo de modelos por proveedor para el combo
+                                $aicg_model_catalog = array();
+                                foreach (array_keys($text_providers) as $aicg_pkey) {
+                                    $aicg_prov = AICG_AI_Provider_Factory::create($aicg_pkey);
+                                    if (is_wp_error($aicg_prov)) {
+                                        continue;
+                                    }
+                                    $aicg_model_catalog[$aicg_pkey] = array();
+                                    foreach ($aicg_prov->get_available_models() as $aicg_mid => $aicg_meta) {
+                                        $aicg_model_catalog[$aicg_pkey][] = array(
+                                            'id'   => $aicg_mid,
+                                            'name' => isset($aicg_meta['name']) ? $aicg_meta['name'] : $aicg_mid,
+                                        );
+                                    }
+                                }
+                                ?>
+                                <select id="aicg_default_model_select"
+                                        data-catalog="<?php echo esc_attr(wp_json_encode($aicg_model_catalog)); ?>"
+                                        data-custom-label="<?php esc_attr_e('Other (enter model ID)...', 'ai-content-generator'); ?>">
+                                </select>
                                 <input type="text"
                                        name="aicg_default_model"
                                        id="aicg_default_model"
-                                       list="aicg_default_model_list"
                                        value="<?php echo esc_attr(get_option('aicg_default_model', 'gpt-4o')); ?>"
+                                       placeholder="<?php esc_attr_e('Model ID', 'ai-content-generator'); ?>"
                                        class="regular-text">
-                                <datalist id="aicg_default_model_list"></datalist>
-                                <button type="button" class="button button-secondary" id="aicg-load-models">
-                                    <?php esc_html_e('Load models', 'ai-content-generator'); ?>
-                                </button>
-                                <span class="aicg-load-models-result" id="aicg-load-models-result"></span>
-                                <div id="aicg-model-suggestions" class="aicg-model-suggestions">
-                                    <p class="description" data-provider="openai" style="display:none;">
-                                        <strong>OpenAI:</strong> gpt-4o, gpt-4o-mini, gpt-4-turbo, gpt-3.5-turbo
-                                    </p>
-                                    <p class="description" data-provider="anthropic" style="display:none;">
-                                        <strong>Anthropic:</strong> claude-sonnet-4-20250514, claude-3-5-sonnet-20241022, claude-3-haiku-20240307
-                                    </p>
-                                    <p class="description" data-provider="deepseek" style="display:none;">
-                                        <strong>DeepSeek:</strong> deepseek-chat, deepseek-coder, deepseek-reasoner
-                                    </p>
-                                    <p class="description" data-provider="openrouter" style="display:none;">
-                                        <strong>OpenRouter:</strong> openai/gpt-4o, anthropic/claude-sonnet-4, google/gemini-pro, meta-llama/llama-3-70b-instruct
-                                    </p>
-                                </div>
+                                <p class="description">
+                                    <?php esc_html_e('Choose one of the recommended models for the selected provider, or "Other" to enter any model ID the provider offers.', 'ai-content-generator'); ?>
+                                </p>
                             </td>
                         </tr>
 
@@ -309,6 +314,40 @@ if (!defined('ABSPATH')) {
                     </p>
 
                     <table class="form-table">
+                        <tr>
+                            <th scope="row">
+                                <label for="aicg_news_digest_title"><?php esc_html_e('Digest title', 'ai-content-generator'); ?></label>
+                            </th>
+                            <td>
+                                <input type="text"
+                                       name="aicg_news_digest_title"
+                                       id="aicg_news_digest_title"
+                                       value="<?php echo esc_attr(get_option('aicg_news_digest_title', '')); ?>"
+                                       placeholder="<?php echo esc_attr(AICG_News_Aggregator::get_digest_title('{date}')); ?>"
+                                       class="regular-text">
+                                <p class="description">
+                                    <?php esc_html_e('Title of the generated news post. Use {date} to insert the date. Leave empty to use the default.', 'ai-content-generator'); ?>
+                                </p>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">
+                                <label for="aicg_news_summary_heading"><?php esc_html_e('Headlines summary heading', 'ai-content-generator'); ?></label>
+                            </th>
+                            <td>
+                                <input type="text"
+                                       name="aicg_news_summary_heading"
+                                       id="aicg_news_summary_heading"
+                                       value="<?php echo esc_attr(get_option('aicg_news_summary_heading', '')); ?>"
+                                       placeholder="<?php echo esc_attr(AICG_News_Aggregator::get_summary_heading()); ?>"
+                                       class="regular-text">
+                                <p class="description">
+                                    <?php esc_html_e('Heading of the top headlines section at the start of the digest. Leave empty to use the default.', 'ai-content-generator'); ?>
+                                </p>
+                            </td>
+                        </tr>
+
                         <tr>
                             <th scope="row">
                                 <label><?php esc_html_e('News Topics', 'ai-content-generator'); ?></label>

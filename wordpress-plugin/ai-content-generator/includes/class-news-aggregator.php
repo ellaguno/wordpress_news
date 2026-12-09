@@ -16,6 +16,32 @@ if (!defined('ABSPATH')) {
 class AICG_News_Aggregator {
 
     /**
+     * Título del resumen de noticias. Usa el configurado en Ajustes > Noticias
+     * ({date} se sustituye por la fecha) o el predeterminado traducido.
+     *
+     * @param string $date_formatted
+     * @return string
+     */
+    public static function get_digest_title($date_formatted) {
+        $custom = trim((string) get_option('aicg_news_digest_title', ''));
+        if ($custom !== '') {
+            return str_replace('{date}', $date_formatted, $custom);
+        }
+        /* translators: %s: fecha del resumen */
+        return sprintf(__('News digest - %s', 'ai-content-generator'), $date_formatted);
+    }
+
+    /**
+     * Encabezado de la sección de titulares principales del resumen.
+     *
+     * @return string
+     */
+    public static function get_summary_heading() {
+        $custom = trim((string) get_option('aicg_news_summary_heading', ''));
+        return $custom !== '' ? $custom : __('Daily Summary', 'ai-content-generator');
+    }
+
+    /**
      * Proveedor de IA
      *
      * @var AICG_AI_Provider_Interface
@@ -414,7 +440,7 @@ class AICG_News_Aggregator {
                     $summary_result = $this->generate_headlines_summary($summary_headlines);
                     if (!is_wp_error($summary_result) && !empty($summary_result['content'])) {
                         $headlines_summary_html = '<div class="aicg-general-summary">'
-                            . '<h2>' . esc_html__('Daily Summary', 'ai-content-generator') . '</h2>'
+                            . '<h2>' . esc_html(self::get_summary_heading()) . '</h2>'
                             . $summary_result['content']
                             . '</div>';
                         $result['tokens_used'] += isset($summary_result['usage']['total_tokens']) ? $summary_result['usage']['total_tokens'] : 0;
@@ -442,8 +468,7 @@ class AICG_News_Aggregator {
 
             // Generar título
             $date_formatted = wp_date('l, j \d\e F \d\e Y');
-            /* translators: %s: fecha del resumen */
-            $result['title'] = sprintf(__('News digest - %s', 'ai-content-generator'), $date_formatted);
+            $result['title'] = self::get_digest_title($date_formatted);
 
             $result['content'] = implode("\n", $content_parts);
             $result['content'] = str_replace('<!--AICG_HEADLINES_SUMMARY_PLACEHOLDER-->', $headlines_summary_html, $result['content']);

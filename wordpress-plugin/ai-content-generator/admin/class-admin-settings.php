@@ -166,6 +166,18 @@ class AICG_Admin_Settings {
         ));
 
         // Plantilla de búsqueda para temas
+        register_setting('aicg-settings', 'aicg_news_digest_title', array(
+            'type' => 'string',
+            'sanitize_callback' => 'sanitize_text_field',
+            'default' => ''
+        ));
+
+        register_setting('aicg-settings', 'aicg_news_summary_heading', array(
+            'type' => 'string',
+            'sanitize_callback' => 'sanitize_text_field',
+            'default' => ''
+        ));
+
         register_setting('aicg-settings', 'aicg_news_search_template', array(
             'type' => 'string',
             'sanitize_callback' => 'esc_url_raw',
@@ -562,35 +574,5 @@ class AICG_Admin_Settings {
         }
 
         wp_send_json_success($result);
-    }
-
-    /**
-     * AJAX: Obtener los modelos disponibles de un proveedor para el selector
-     */
-    public function ajax_fetch_models() {
-        check_ajax_referer('aicg_admin_nonce', 'nonce');
-
-        if (!current_user_can('manage_options')) {
-            wp_send_json_error(__('Insufficient permissions', 'ai-content-generator'));
-        }
-
-        $provider_name = sanitize_text_field(wp_unslash($_POST['provider'] ?? ''));
-        $provider = AICG_AI_Provider_Factory::create($provider_name);
-
-        if (is_wp_error($provider)) {
-            wp_send_json_error($provider->get_error_message());
-        }
-
-        // Los proveedores exponen su catálogo de modelos (id => metadatos)
-        $models = $provider->get_available_models();
-        $out = array();
-        foreach ($models as $id => $meta) {
-            $out[] = array(
-                'id'   => $id,
-                'name' => isset($meta['name']) ? $meta['name'] : $id,
-            );
-        }
-
-        wp_send_json_success(array('models' => $out));
     }
 }

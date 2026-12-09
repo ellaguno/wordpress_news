@@ -41,15 +41,6 @@ msgstr "En cola..."
 msgid "Generation is taking longer than expected. It may still be running in the background; check the History in a few minutes."
 msgstr "La generación está tardando más de lo esperado. Puede seguir ejecutándose en segundo plano; revisa el Historial en unos minutos."
 
-msgid "Loading..."
-msgstr "Cargando..."
-
-msgid "Load models"
-msgstr "Cargar modelos"
-
-msgid "models loaded"
-msgstr "modelos cargados"
-
 msgid "You have unsaved changes. Are you sure you want to leave?"
 msgstr "Tienes cambios sin guardar. ¿Seguro que quieres salir?"
 
@@ -1222,3 +1213,27 @@ msgstr[1] "%s elementos"
 
 msgid "Generate articles and news digests using multiple AI providers (OpenAI, Anthropic, DeepSeek, OpenRouter)."
 msgstr "Genera artículos y resúmenes de noticias usando múltiples proveedores de IA (OpenAI, Anthropic, DeepSeek, OpenRouter)."
+
+msgid "Digest title"
+msgstr "Título del resumen"
+
+msgid "Title of the generated news post. Use {date} to insert the date. Leave empty to use the default."
+msgstr "Título de la entrada de noticias generada. Usa {date} para insertar la fecha. Déjalo vacío para usar el predeterminado."
+
+msgid "Headlines summary heading"
+msgstr "Encabezado del resumen de titulares"
+
+msgid "Heading of the top headlines section at the start of the digest. Leave empty to use the default."
+msgstr "Encabezado de la sección de titulares principales al inicio del resumen. Déjalo vacío para usar el predeterminado."
+
+msgid "Other (enter model ID)..."
+msgstr "Otro (escribir ID del modelo)..."
+
+msgid "Model ID"
+msgstr "ID del modelo"
+
+msgid "Choose one of the recommended models for the selected provider, or \"Other\" to enter any model ID the provider offers."
+msgstr "Elige uno de los modelos recomendados del proveedor seleccionado, u \"Otro\" para escribir cualquier ID de modelo que ofrezca el proveedor."
+
+msgid "Anthropic declined to generate this content (safety filter). Try rephrasing the topic."
+msgstr "Anthropic se negó a generar este contenido (filtro de seguridad). Intenta reformular el tema."

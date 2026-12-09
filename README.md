@@ -6,18 +6,18 @@ This repository contains two tools:
 
 | Component | Path | Status |
 |-----------|------|--------|
-| **AI Content Generator** — WordPress plugin | [`wordpress-plugin/ai-content-generator`](wordpress-plugin/ai-content-generator) | Active (v2.11.0) |
+| **AI Content Generator** — WordPress plugin | [`wordpress-plugin/ai-content-generator`](wordpress-plugin/ai-content-generator) | Active (v2.12.0) |
 | Python publisher (CLI, XML-RPC) | [`publica.py`](publica.py), [`src/`](src) | Legacy |
 
 ---
 
 ## AI Content Generator (WordPress plugin)
 
-**Current version:** 2.11.0 · **Requires WordPress:** 5.8+ · **Tested up to:** 7.0 · **Requires PHP:** 7.4+ · **License:** GPLv2 or later
+**Current version:** 2.12.0 · **Requires WordPress:** 5.8+ · **Tested up to:** 7.0 · **Requires PHP:** 7.4+ · **License:** GPLv2 or later
 
 ### Features
 
-- **Multiple AI providers:** OpenAI, Anthropic (Claude), DeepSeek and OpenRouter (100+ models), with a model picker that can load each provider's catalog.
+- **Multiple AI providers:** OpenAI, Anthropic (Claude), DeepSeek and OpenRouter (100+ models), with a model drop-down of each provider's recommended models (or any custom model ID).
 - **Article generation:** AI-written titles, structured content, featured image (DALL·E) with optional watermark, automatic categories and tags.
 - **News digests:** pulls headlines from Google News / RSS sources per topic, summarizes them, deduplicates URLs and adds references to the original sources.
 - **Scheduling:** automatic article and news generation via WP-Cron (hourly, twice daily, daily, weekly).
