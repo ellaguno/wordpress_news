@@ -54,7 +54,7 @@ $is_configured = !empty(get_option($api_key_option, ''));
             printf(
                 /* translators: %1$s: nombre del proveedor de IA. %2$s: etiqueta de apertura del enlace. %3$s: etiqueta de cierre del enlace. */
                 esc_html__('Por favor, configura tu API Key de %1$s en la página de %2$sConfiguración%3$s.', 'ai-content-generator'),
-                esc_html(ucfirst($provider)),
+                esc_html(AICG_AI_Provider_Factory::get_provider_label($provider)),
                 '<a href="' . esc_url(admin_url('admin.php?page=aicg-settings')) . '">',
                 '</a>'
             ); ?>
@@ -159,7 +159,7 @@ $is_configured = !empty(get_option($api_key_option, ''));
                 <td>
                     <?php if (isset($scheduled_events['article'])) : ?>
                         <strong><?php echo esc_html($scheduled_events['article']['date']); ?></strong>
-                        (<?php echo esc_html($scheduled_events['article']['frequency']); ?>)
+                        (<?php echo esc_html(AICG_Cron_Scheduler::get_frequency_label($scheduled_events['article']['frequency'])); ?>)
                     <?php else : ?>
                         <span class="aicg-status-inactive"><?php esc_html_e('No programado', 'ai-content-generator'); ?></span>
                     <?php endif; ?>
@@ -174,7 +174,7 @@ $is_configured = !empty(get_option($api_key_option, ''));
                 <td>
                     <?php if (isset($scheduled_events['news'])) : ?>
                         <strong><?php echo esc_html($scheduled_events['news']['date']); ?></strong>
-                        (<?php echo esc_html($scheduled_events['news']['frequency']); ?>)
+                        (<?php echo esc_html(AICG_Cron_Scheduler::get_frequency_label($scheduled_events['news']['frequency'])); ?>)
                     <?php else : ?>
                         <span class="aicg-status-inactive"><?php esc_html_e('No programado', 'ai-content-generator'); ?></span>
                     <?php endif; ?>
@@ -226,7 +226,7 @@ $is_configured = !empty(get_option($api_key_option, ''));
             <tr>
                 <td><?php esc_html_e('Proveedor Activo', 'ai-content-generator'); ?></td>
                 <td>
-                    <strong><?php echo esc_html(ucfirst($provider)); ?></strong>
+                    <strong><?php echo esc_html(AICG_AI_Provider_Factory::get_provider_label($provider)); ?></strong>
                     <?php if ($is_configured) : ?>
                         <span class="aicg-status-ok dashicons dashicons-yes-alt"></span>
                     <?php else : ?>
@@ -247,7 +247,7 @@ $is_configured = !empty(get_option($api_key_option, ''));
                 <td>
                     <?php if (get_option('aicg_schedule_articles', false)) : ?>
                         <span class="aicg-status-ok"><?php esc_html_e('Activo', 'ai-content-generator'); ?></span>
-                        (<?php echo esc_html(get_option('aicg_schedule_articles_frequency', 'daily')); ?>)
+                        (<?php echo esc_html(AICG_Cron_Scheduler::get_frequency_label(get_option('aicg_schedule_articles_frequency', 'daily'))); ?>)
                     <?php else : ?>
                         <span class="aicg-status-inactive"><?php esc_html_e('Inactivo', 'ai-content-generator'); ?></span>
                     <?php endif; ?>
@@ -258,7 +258,7 @@ $is_configured = !empty(get_option($api_key_option, ''));
                 <td>
                     <?php if (get_option('aicg_schedule_news', false)) : ?>
                         <span class="aicg-status-ok"><?php esc_html_e('Activo', 'ai-content-generator'); ?></span>
-                        (<?php echo esc_html(get_option('aicg_schedule_news_frequency', 'twicedaily')); ?>)
+                        (<?php echo esc_html(AICG_Cron_Scheduler::get_frequency_label(get_option('aicg_schedule_news_frequency', 'twicedaily'))); ?>)
                     <?php else : ?>
                         <span class="aicg-status-inactive"><?php esc_html_e('Inactivo', 'ai-content-generator'); ?></span>
                     <?php endif; ?>
@@ -314,7 +314,7 @@ $is_configured = !empty(get_option($api_key_option, ''));
                         <?php endif; ?>
                     </td>
                     <td><?php echo esc_html(wp_trim_words($item->topic, 5)); ?></td>
-                    <td><code><?php echo esc_html($item->provider); ?></code></td>
+                    <td><?php echo esc_html(AICG_AI_Provider_Factory::get_provider_label($item->provider)); ?></td>
                     <td><?php echo number_format($item->tokens_used); ?></td>
                     <td>$<?php echo number_format($item->cost, 4); ?></td>
                     <td>

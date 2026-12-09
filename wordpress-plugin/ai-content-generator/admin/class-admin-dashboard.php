@@ -67,7 +67,8 @@ class AICG_Admin_Dashboard {
                 'imageUrlOptional' => __('URL de imagen (opcional)', 'ai-content-generator'),
                 'sourceName' => __('Nombre de la fuente', 'ai-content-generator'),
                 'rssFeedUrl' => __('URL del feed RSS', 'ai-content-generator'),
-                'selectWatermark' => __('Seleccionar Marca de Agua', 'ai-content-generator')
+                'selectWatermark' => __('Seleccionar Marca de Agua', 'ai-content-generator'),
+                'invalidWordRange' => __('El máximo de palabras no puede ser menor que el mínimo.', 'ai-content-generator')
             )
         ));
 

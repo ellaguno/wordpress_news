@@ -96,6 +96,17 @@ class AICG_AI_Provider_Factory {
     }
 
     /**
+     * Nombre legible de un proveedor (p. ej. 'openrouter' => 'OpenRouter')
+     *
+     * @param string $provider Clave del proveedor
+     * @return string
+     */
+    public static function get_provider_label($provider) {
+        $providers = self::get_available_providers();
+        return isset($providers[$provider]) ? $providers[$provider]['name'] : (string) $provider;
+    }
+
+    /**
      * Obtener proveedor configurado para texto
      *
      * @return AICG_AI_Provider_Interface|WP_Error

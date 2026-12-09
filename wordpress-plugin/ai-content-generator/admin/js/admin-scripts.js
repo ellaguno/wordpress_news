@@ -86,10 +86,14 @@
             if (!form.length) {
                 return;
             }
-            let initialState = form.serialize();
+            // _wp_http_referer cambia al cambiar de pestaña; no cuenta como cambio
+            const serialize = function() {
+                return form.find(':input').not('[name="_wp_http_referer"]').serialize();
+            };
+            const initialState = serialize();
 
             $(window).on('beforeunload', function() {
-                if (form.serialize() !== initialState) {
+                if (serialize() !== initialState) {
                     return aicgAdmin.strings.unsavedChanges;
                 }
             });
@@ -203,6 +207,13 @@
             // Update content
             $('.aicg-settings-section').removeClass('active');
             $(target).addClass('active');
+
+            // Volver a esta pestaña tras guardar: options.php redirige al
+            // _wp_http_referer, así que se le añade el hash de la pestaña.
+            const referer = $('.aicg-settings-wrap form input[name="_wp_http_referer"]');
+            if (referer.length && /^#[\w-]+$/.test(target)) {
+                referer.val(referer.val().split('#')[0] + target);
+            }
         },
 
         toggleVisibility: function(e) {
@@ -545,7 +556,7 @@
             const min = parseInt(form.find('[name="min_words"]').val(), 10);
             const max = parseInt(form.find('[name="max_words"]').val(), 10);
             if (!isNaN(min) && !isNaN(max) && max < min) {
-                return aicgAdmin.strings.error + ': máx. palabras < mín. palabras';
+                return aicgAdmin.strings.invalidWordRange;
             }
             return null;
         },

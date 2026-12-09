@@ -4,7 +4,7 @@ Tags: ai, content, generator, news, openai
 Requires at least: 5.8
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 2.10.5
+Stable tag: 2.10.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -89,6 +89,12 @@ It relies on WP-Cron, which is enabled by default. Generation runs in the backgr
 5. Generation history
 
 == Changelog ==
+
+= 2.10.6 =
+* Settings: saving now returns to the tab you were on instead of always jumping back to the first tab
+* Dashboard: schedule frequencies are shown as readable labels ("Diario", "Dos veces al día"...) instead of internal keys (daily, twicedaily)
+* Provider names are displayed with their proper spelling (OpenAI, DeepSeek, OpenRouter) on the Dashboard and History
+* The word-range validation message on the article form is now translatable
 
 = 2.10.5 =
 * Fixed: articles published as "(sin título)" with the title as the first heading of the content — the title call used max_tokens 100, which reasoning models exhaust before answering; now 1000 with a 4000 retry (shared retry helper moved to the provider base class)

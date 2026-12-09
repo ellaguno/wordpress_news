@@ -194,7 +194,7 @@ $stats = $wpdb->get_row("SELECT SUM(tokens_used) as total_tokens, SUM(cost) as t
                         <?php endif; ?>
                     </td>
                     <td class="column-provider">
-                        <code><?php echo esc_html($item->provider); ?></code>
+                        <?php echo esc_html(AICG_AI_Provider_Factory::get_provider_label($item->provider)); ?>
                     </td>
                     <td class="column-model">
                         <code><?php echo esc_html($item->model); ?></code>

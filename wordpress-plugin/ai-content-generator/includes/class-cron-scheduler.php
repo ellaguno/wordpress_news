@@ -480,6 +480,26 @@ class AICG_Cron_Scheduler {
     }
 
     /**
+     * Etiqueta legible de una frecuencia de WP-Cron
+     *
+     * @param string $frequency Clave de la frecuencia (hourly, twicedaily, daily, weekly)
+     * @return string
+     */
+    public static function get_frequency_label($frequency) {
+        $labels = array(
+            'hourly'     => __('Cada hora', 'ai-content-generator'),
+            'twicedaily' => __('Dos veces al día', 'ai-content-generator'),
+            'daily'      => __('Diario', 'ai-content-generator'),
+            'weekly'     => __('Semanal', 'ai-content-generator'),
+        );
+        if (isset($labels[$frequency])) {
+            return $labels[$frequency];
+        }
+        $schedules = wp_get_schedules();
+        return isset($schedules[$frequency]['display']) ? $schedules[$frequency]['display'] : (string) $frequency;
+    }
+
+    /**
      * Obtener próximas ejecuciones programadas
      *
      * @return array
