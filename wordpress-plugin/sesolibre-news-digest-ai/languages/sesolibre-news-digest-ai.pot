@@ -1,0 +1,1793 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the SesoLibre News Digest AI package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: SesoLibre News Digest AI\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 20:14-0600\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: admin/class-admin-dashboard.php:52
+msgid "Generating..."
+msgstr ""
+
+#: admin/class-admin-dashboard.php:53
+msgid "Completed successfully"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:54 admin/views/dashboard.php:343
+#: admin/views/history.php:119 admin/views/history.php:181
+#: includes/class-background-jobs.php:142
+#: includes/class-background-jobs.php:157
+msgid "Error"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:55
+msgid "Are you sure?"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:56 admin/views/settings.php:114
+msgid "Test Connection"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:57
+msgid "Testing connection..."
+msgstr ""
+
+#: admin/class-admin-dashboard.php:58
+msgid "Connection successful"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:59
+msgid "Connection error"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:60 includes/class-background-jobs.php:76
+msgid "Queued..."
+msgstr ""
+
+#: admin/class-admin-dashboard.php:61
+msgid ""
+"Generation is taking longer than expected. It may still be running in the "
+"background; check the History in a few minutes."
+msgstr ""
+
+#: admin/class-admin-dashboard.php:65
+msgid "You have unsaved changes. Are you sure you want to leave?"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:66 admin/views/settings.php:328
+msgid "Drag to reorder"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:67 admin/views/settings.php:332
+msgid "Topic name"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:68 admin/views/settings.php:337
+msgid "Image URL (optional)"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:69 admin/views/settings.php:401
+msgid "Source name"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:70 admin/views/settings.php:407
+msgid "RSS feed URL"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:71
+msgid "Select Watermark"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:72
+msgid "This will generate content now and consume AI API credits. Continue?"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:73 admin/views/history.php:212
+msgid "View post"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:74 admin/views/generate-article.php:273
+#: admin/views/generate-news.php:252 admin/views/history.php:214
+msgid "Edit"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:75 admin/views/generate-article.php:293
+#: admin/views/generate-news.php:272
+msgid "View History"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:76
+msgid ""
+"The content will be published immediately, without prior review. Continue?"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:77
+msgid "Enter a custom topic."
+msgstr ""
+
+#: admin/class-admin-dashboard.php:78
+msgid "Select at least one topic."
+msgstr ""
+
+#: admin/class-admin-dashboard.php:79
+msgid "Use this image"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:80
+msgid "Select Featured Image for News"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:81
+msgid "Total news processed"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:82 admin/views/dashboard.php:321
+#: admin/views/history.php:147
+msgid "Tokens"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:83 admin/views/dashboard.php:322
+#: admin/views/history.php:148
+msgid "Cost"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:84
+msgid "Breakdown by section"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:85
+msgid "Section"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:86
+msgid "Sources"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:87 admin/views/settings.php:50
+msgid "Images"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:88 admin/views/dashboard.php:318
+#: admin/views/generate-news.php:122 admin/views/history.php:143
+msgid "Status"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:89
+msgid "Processed"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:90
+msgid "No news"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:91
+msgid "Pending"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:92
+msgid "from sources"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:93
+msgid "static"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:94
+msgid "generated"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:95
+msgid "Resuming the generation in progress..."
+msgstr ""
+
+#: admin/class-admin-dashboard.php:96
+msgid "The maximum word count cannot be lower than the minimum."
+msgstr ""
+
+#: admin/class-admin-dashboard.php:115 admin/class-admin-dashboard.php:175
+#: admin/class-admin-dashboard.php:205 admin/class-admin-dashboard.php:232
+#: admin/class-admin-dashboard.php:275 admin/class-admin-settings.php:548
+#: admin/class-admin-settings.php:574
+msgid "Insufficient permissions"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:136
+msgid "No topic was specified"
+msgstr ""
+
+#: admin/class-admin-dashboard.php:143
+msgid "The maximum word count cannot be lower than the minimum"
+msgstr ""
+
+#: admin/class-admin-settings.php:24 admin/views/dashboard.php:46
+msgid "SesoLibre News Digest AI"
+msgstr ""
+
+#: admin/class-admin-settings.php:25
+msgid "AI Content"
+msgstr ""
+
+#: admin/class-admin-settings.php:36 admin/class-admin-settings.php:37
+msgid "Dashboard"
+msgstr ""
+
+#: admin/class-admin-settings.php:45 admin/class-admin-settings.php:46
+#: admin/views/dashboard.php:219 admin/views/generate-article.php:22
+#: admin/views/generate-article.php:223
+msgid "Generate Article"
+msgstr ""
+
+#: admin/class-admin-settings.php:54 admin/class-admin-settings.php:55
+#: admin/views/dashboard.php:225
+msgid "Generate News"
+msgstr ""
+
+#: admin/class-admin-settings.php:63 admin/class-admin-settings.php:64
+#: admin/views/dashboard.php:231
+msgid "Settings"
+msgstr ""
+
+#: admin/class-admin-settings.php:72 admin/class-admin-settings.php:73
+#: admin/views/dashboard.php:237
+msgid "History"
+msgstr ""
+
+#: admin/class-admin-settings.php:134 admin/views/settings.php:239
+msgid "Minimum words"
+msgstr ""
+
+#: admin/class-admin-settings.php:135 admin/views/settings.php:254
+msgid "Maximum words"
+msgstr ""
+
+#: admin/class-admin-settings.php:136 admin/views/settings.php:269
+msgid "Number of sections"
+msgstr ""
+
+#: admin/views/dashboard.php:52
+msgid "Configuration required:"
+msgstr ""
+
+#. translators: %1$s: nombre del proveedor de IA. %2$s: etiqueta de apertura del enlace. %3$s: etiqueta de cierre del enlace.
+#: admin/views/dashboard.php:56
+#, php-format
+msgid "Please configure your %1$s API key on the %2$sSettings%3$s page."
+msgstr ""
+
+#: admin/views/dashboard.php:72
+msgid "Recent errors from scheduled generation:"
+msgstr ""
+
+#: admin/views/dashboard.php:78 admin/views/dashboard.php:333
+#: admin/views/history.php:165 includes/class-cron-scheduler.php:404
+msgid "Article"
+msgstr ""
+
+#: admin/views/dashboard.php:78 admin/views/dashboard.php:336
+#: admin/views/history.php:85 admin/views/history.php:105
+#: admin/views/history.php:170 admin/views/settings.php:46
+#: includes/class-cron-scheduler.php:404
+msgid "News"
+msgstr ""
+
+#: admin/views/dashboard.php:85
+msgid "Clear errors"
+msgstr ""
+
+#: admin/views/dashboard.php:101
+msgid "Generation queued. It is running in the background..."
+msgstr ""
+
+#. translators: 1: etiqueta de apertura del enlace, 2: etiqueta de cierre del enlace
+#: admin/views/dashboard.php:113
+#, php-format
+msgid ""
+"No article topics are configured. %1$sAdd topics%2$s before running the "
+"generation."
+msgstr ""
+
+#: admin/views/dashboard.php:130
+msgid "Articles Generated"
+msgstr ""
+
+#: admin/views/dashboard.php:140
+msgid "News Digests"
+msgstr ""
+
+#: admin/views/dashboard.php:150
+msgid "Tokens Used"
+msgstr ""
+
+#: admin/views/dashboard.php:160 admin/views/history.php:93
+msgid "Total Cost"
+msgstr ""
+
+#: admin/views/dashboard.php:170
+msgid "This Month's Cost"
+msgstr ""
+
+#: admin/views/dashboard.php:177
+msgid "Automatic Generation"
+msgstr ""
+
+#: admin/views/dashboard.php:180
+msgid "Next article"
+msgstr ""
+
+#: admin/views/dashboard.php:186 admin/views/dashboard.php:201
+msgid "Not scheduled"
+msgstr ""
+
+#: admin/views/dashboard.php:190 admin/views/dashboard.php:205
+msgid "Run now"
+msgstr ""
+
+#: admin/views/dashboard.php:195
+msgid "Next news digest"
+msgstr ""
+
+#: admin/views/dashboard.php:214
+msgid "Quick Actions"
+msgstr ""
+
+#: admin/views/dashboard.php:220
+msgid "Create a complete article with title, content and image."
+msgstr ""
+
+#: admin/views/dashboard.php:226
+msgid "Create a digest of today's news from RSS sources."
+msgstr ""
+
+#: admin/views/dashboard.php:232
+msgid "Configure AI providers, models and preferences."
+msgstr ""
+
+#: admin/views/dashboard.php:238
+msgid "View the history of generated content."
+msgstr ""
+
+#: admin/views/dashboard.php:245
+msgid "System Status"
+msgstr ""
+
+#: admin/views/dashboard.php:249
+msgid "Active Provider"
+msgstr ""
+
+#: admin/views/dashboard.php:260 admin/views/settings.php:170
+msgid "Text Model"
+msgstr ""
+
+#: admin/views/dashboard.php:264 admin/views/settings.php:216
+msgid "Image Model"
+msgstr ""
+
+#: admin/views/dashboard.php:268
+msgid "Scheduled Articles"
+msgstr ""
+
+#: admin/views/dashboard.php:271 admin/views/dashboard.php:282
+msgid "Active"
+msgstr ""
+
+#: admin/views/dashboard.php:274 admin/views/dashboard.php:285
+msgid "Inactive"
+msgstr ""
+
+#: admin/views/dashboard.php:279
+msgid "Scheduled News"
+msgstr ""
+
+#: admin/views/dashboard.php:290
+msgid "Last 7 days"
+msgstr ""
+
+#. translators: %d: número de publicaciones generadas.
+#: admin/views/dashboard.php:295
+#, php-format
+msgid "%d posts generated"
+msgstr ""
+
+#: admin/views/dashboard.php:311
+msgid "Recent Activity"
+msgstr ""
+
+#: admin/views/dashboard.php:316 admin/views/history.php:141
+msgid "Date"
+msgstr ""
+
+#: admin/views/dashboard.php:317 admin/views/history.php:142
+msgid "Type"
+msgstr ""
+
+#: admin/views/dashboard.php:319 admin/views/history.php:144
+msgid "Topic"
+msgstr ""
+
+#: admin/views/dashboard.php:320 admin/views/history.php:145
+msgid "Provider"
+msgstr ""
+
+#: admin/views/dashboard.php:323 admin/views/generate-news.php:111
+#: admin/views/settings.php:475 admin/views/settings.php:733
+msgid "Post"
+msgstr ""
+
+#: admin/views/dashboard.php:348 admin/views/history.php:118
+#: admin/views/history.php:186
+msgid "Success"
+msgstr ""
+
+#: admin/views/dashboard.php:362 admin/views/history.php:220
+msgid "(post deleted)"
+msgstr ""
+
+#: admin/views/dashboard.php:374
+msgid "View Full History"
+msgstr ""
+
+#. translators: 1: etiqueta de apertura del enlace, 2: etiqueta de cierre del enlace
+#: admin/views/generate-article.php:31
+#, php-format
+msgid ""
+"No article topics are configured. You can enter a custom topic or "
+"%1$sconfigure the topic list%2$s."
+msgstr ""
+
+#: admin/views/generate-article.php:45 admin/views/settings.php:234
+msgid "Article Settings"
+msgstr ""
+
+#: admin/views/generate-article.php:50
+msgid "Topic Type"
+msgstr ""
+
+#: admin/views/generate-article.php:54
+msgid "Preset topic"
+msgstr ""
+
+#: admin/views/generate-article.php:55
+msgid "Random from the list"
+msgstr ""
+
+#: admin/views/generate-article.php:56
+msgid "Custom topic"
+msgstr ""
+
+#: admin/views/generate-article.php:63
+msgid "Select Topic"
+msgstr ""
+
+#: admin/views/generate-article.php:76
+msgid "Custom Topic"
+msgstr ""
+
+#: admin/views/generate-article.php:83
+msgid "E.g.: Artificial Intelligence in medicine"
+msgstr ""
+
+#: admin/views/generate-article.php:89
+msgid "Category"
+msgstr ""
+
+#: admin/views/generate-article.php:93
+msgid "-- Use the topic as category --"
+msgstr ""
+
+#: admin/views/generate-article.php:99
+msgid ""
+"If you don't choose one, a category named after the topic will be used (or "
+"created)."
+msgstr ""
+
+#: admin/views/generate-article.php:106
+msgid "Post Status"
+msgstr ""
+
+#: admin/views/generate-article.php:110 admin/views/generate-news.php:126
+msgid "Draft"
+msgstr ""
+
+#: admin/views/generate-article.php:111 admin/views/generate-news.php:127
+msgid "Published"
+msgstr ""
+
+#: admin/views/generate-article.php:112 admin/views/generate-news.php:128
+#: admin/views/settings.php:1055
+msgid "Pending review"
+msgstr ""
+
+#: admin/views/generate-article.php:119 admin/views/settings.php:532
+msgid "Generate Image"
+msgstr ""
+
+#: admin/views/generate-article.php:124 admin/views/generate-news.php:96
+msgid "Generate featured image with AI"
+msgstr ""
+
+#: admin/views/generate-article.php:131 admin/views/generate-news.php:135
+msgid "Author"
+msgstr ""
+
+#: admin/views/generate-article.php:143 admin/views/generate-news.php:147
+#: admin/views/settings.php:1117
+msgid "-- Current user --"
+msgstr ""
+
+#: admin/views/generate-article.php:151
+msgid "Select the author for this article."
+msgstr ""
+
+#: admin/views/generate-article.php:159
+msgid "Advanced Options"
+msgstr ""
+
+#: admin/views/generate-article.php:164
+msgid "Words"
+msgstr ""
+
+#: admin/views/generate-article.php:180
+msgid "words"
+msgstr ""
+
+#: admin/views/generate-article.php:186
+msgid "Sections"
+msgstr ""
+
+#: admin/views/generate-article.php:201
+msgid "Creativity"
+msgstr ""
+
+#: admin/views/generate-article.php:213
+msgid "0 = More precise and consistent, 1 = More creative and varied"
+msgstr ""
+
+#: admin/views/generate-article.php:231
+msgid "Generating Article..."
+msgstr ""
+
+#: admin/views/generate-article.php:236
+#: includes/class-article-generator.php:115
+msgid "Generating title..."
+msgstr ""
+
+#: admin/views/generate-article.php:240
+#: includes/class-article-generator.php:133
+msgid "Writing content..."
+msgstr ""
+
+#: admin/views/generate-article.php:244
+#: includes/class-article-generator.php:171
+msgid "Generating image..."
+msgstr ""
+
+#: admin/views/generate-article.php:248 admin/views/generate-news.php:226
+msgid "Publishing to WordPress..."
+msgstr ""
+
+#: admin/views/generate-article.php:257 admin/views/generate-news.php:235
+msgid "Starting..."
+msgstr ""
+
+#: admin/views/generate-article.php:266
+msgid "Article Generated Successfully"
+msgstr ""
+
+#: admin/views/generate-article.php:270
+msgid "View Article"
+msgstr ""
+
+#: admin/views/generate-article.php:276 admin/views/generate-news.php:255
+msgid "Generate Another"
+msgstr ""
+
+#: admin/views/generate-article.php:286
+msgid "Error Generating Article"
+msgstr ""
+
+#: admin/views/generate-article.php:290 admin/views/generate-news.php:269
+msgid "Try Again"
+msgstr ""
+
+#: admin/views/generate-news.php:21 admin/views/generate-news.php:201
+msgid "Generate News Digest"
+msgstr ""
+
+#. translators: 1: etiqueta de apertura del enlace, 2: etiqueta de cierre del enlace
+#: admin/views/generate-news.php:30
+#, php-format
+msgid ""
+"No news topics are configured. %1$sConfigure topics%2$s to generate digests."
+msgstr ""
+
+#: admin/views/generate-news.php:44
+msgid "Digest Settings"
+msgstr ""
+
+#: admin/views/generate-news.php:49
+msgid "Topics to Include"
+msgstr ""
+
+#: admin/views/generate-news.php:55
+msgid "Select all"
+msgstr ""
+
+#: admin/views/generate-news.php:75 includes/class-news-aggregator.php:393
+msgid "General Summary"
+msgstr ""
+
+#: admin/views/generate-news.php:80
+msgid "Include a summary of the top headlines"
+msgstr ""
+
+#: admin/views/generate-news.php:83
+msgid "Adds a general summary of the day's most important news."
+msgstr ""
+
+#: admin/views/generate-news.php:90 admin/views/settings.php:502
+msgid "Featured Image"
+msgstr ""
+
+#: admin/views/generate-news.php:99
+msgid ""
+"An image will be generated with DALL-E based on the day's top headlines."
+msgstr ""
+
+#: admin/views/generate-news.php:106 admin/views/settings.php:470
+msgid "Post Type"
+msgstr ""
+
+#: admin/views/generate-news.php:112 admin/views/settings.php:476
+#: admin/views/settings.php:733
+msgid "Page"
+msgstr ""
+
+#: admin/views/generate-news.php:115
+msgid "Choose whether to create the digest as a post or as a page."
+msgstr ""
+
+#: admin/views/generate-news.php:155
+msgid "Select the author for this news digest."
+msgstr ""
+
+#: admin/views/generate-news.php:163
+msgid "Sources Preview"
+msgstr ""
+
+#: admin/views/generate-news.php:165
+msgid "The system will search Google News for each selected topic."
+msgstr ""
+
+#: admin/views/generate-news.php:172
+msgid "Google News - Top Stories"
+msgstr ""
+
+#: admin/views/generate-news.php:176
+msgid "Google News - National News"
+msgstr ""
+
+#: admin/views/generate-news.php:180
+msgid "Google News - Breaking News"
+msgstr ""
+
+#. translators: %s: nombre del tema de búsqueda
+#: admin/views/generate-news.php:188
+#, php-format
+msgid "Google News - Search: \"%s\""
+msgstr ""
+
+#: admin/views/generate-news.php:209
+msgid "Generating News Digest..."
+msgstr ""
+
+#: admin/views/generate-news.php:214
+msgid "Fetching top headlines..."
+msgstr ""
+
+#: admin/views/generate-news.php:218
+msgid "Searching news by topic..."
+msgstr ""
+
+#: admin/views/generate-news.php:222
+msgid "Generating summaries with AI..."
+msgstr ""
+
+#: admin/views/generate-news.php:244
+msgid "News Digest Generated"
+msgstr ""
+
+#: admin/views/generate-news.php:249
+msgid "View Digest"
+msgstr ""
+
+#: admin/views/generate-news.php:265
+msgid "Error Generating News"
+msgstr ""
+
+#: admin/views/history.php:74
+msgid "Generation History"
+msgstr ""
+
+#: admin/views/history.php:81 admin/views/history.php:104
+#: admin/views/settings.php:42
+msgid "Articles"
+msgstr ""
+
+#: admin/views/history.php:89
+msgid "Total Tokens"
+msgstr ""
+
+#: admin/views/history.php:103
+msgid "All types"
+msgstr ""
+
+#: admin/views/history.php:109
+msgid "All providers"
+msgstr ""
+
+#: admin/views/history.php:117
+msgid "All statuses"
+msgstr ""
+
+#: admin/views/history.php:122
+msgid "Filter"
+msgstr ""
+
+#: admin/views/history.php:126
+msgid "Clear filters"
+msgstr ""
+
+#: admin/views/history.php:135
+msgid "No records found."
+msgstr ""
+
+#: admin/views/history.php:146
+msgid "Model"
+msgstr ""
+
+#: admin/views/history.php:149
+msgid "Actions"
+msgstr ""
+
+#: admin/views/history.php:210
+msgid "View"
+msgstr ""
+
+#: admin/views/history.php:216
+msgid "Edit post"
+msgstr ""
+
+#: admin/views/history.php:219
+msgid "The post was deleted"
+msgstr ""
+
+#. translators: %s: número de elementos.
+#: admin/views/history.php:239
+#, php-format
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/views/history.php:252
+msgid "First page"
+msgstr ""
+
+#: admin/views/history.php:256
+msgid "Previous page"
+msgstr ""
+
+#: admin/views/history.php:269
+msgid "Next page"
+msgstr ""
+
+#: admin/views/history.php:273
+msgid "Last page"
+msgstr ""
+
+#: admin/views/settings.php:19
+msgid "SesoLibre News Digest AI - Settings"
+msgstr ""
+
+#: admin/views/settings.php:34
+msgid "Providers"
+msgstr ""
+
+#: admin/views/settings.php:38
+msgid "Models"
+msgstr ""
+
+#: admin/views/settings.php:54
+msgid "Scheduling"
+msgstr ""
+
+#: admin/views/settings.php:61
+msgid "AI Provider Settings"
+msgstr ""
+
+#: admin/views/settings.php:63
+msgid ""
+"Configure the API keys for the providers you want to use. You can configure "
+"multiple providers and switch between them."
+msgstr ""
+
+#: admin/views/settings.php:120
+msgid ""
+"For security, only the last 4 characters are shown. Paste a new key to "
+"replace it, or leave the field empty to remove it."
+msgstr ""
+
+#: admin/views/settings.php:126
+msgid "Get API Key"
+msgstr ""
+
+#: admin/views/settings.php:138
+msgid "Model Settings"
+msgstr ""
+
+#: admin/views/settings.php:140
+msgid "Select the providers and models to use for text and images."
+msgstr ""
+
+#: admin/views/settings.php:146
+msgid "Text Provider"
+msgstr ""
+
+#: admin/views/settings.php:163
+msgid "The provider used to generate text (articles and news)."
+msgstr ""
+
+#: admin/views/settings.php:203
+msgid "Image Provider"
+msgstr ""
+
+#: admin/views/settings.php:225
+msgid "Available models: dall-e-3, dall-e-2"
+msgstr ""
+
+#: admin/views/settings.php:284
+msgid "Article Topics"
+msgstr ""
+
+#: admin/views/settings.php:297
+msgid ""
+"One topic per line. These topics are used when a random article is generated."
+msgstr ""
+
+#: admin/views/settings.php:306
+msgid "News Settings"
+msgstr ""
+
+#: admin/views/settings.php:308
+msgid "Configure the topics for the RSS news aggregator."
+msgstr ""
+
+#: admin/views/settings.php:314
+msgid "News Topics"
+msgstr ""
+
+#: admin/views/settings.php:319
+msgid ""
+"Drag to reorder the topics. The order is reflected in the generated digest."
+msgstr ""
+
+#: admin/views/settings.php:350
+msgid "Add Topic"
+msgstr ""
+
+#: admin/views/settings.php:353
+msgid "Each topic searches Google News and generates a summary."
+msgstr ""
+
+#: admin/views/settings.php:360
+msgid "Main RSS Sources"
+msgstr ""
+
+#: admin/views/settings.php:364
+msgid ""
+"RSS sources used for the top headlines of the \"Daily Summary\". You can use "
+"Google News or other RSS sources."
+msgstr ""
+
+#: admin/views/settings.php:418
+msgid "Add Source"
+msgstr ""
+
+#: admin/views/settings.php:421
+msgid "Google News URL examples:"
+msgstr ""
+
+#: admin/views/settings.php:422
+msgid "Technology:"
+msgstr ""
+
+#: admin/views/settings.php:423
+msgid "Business:"
+msgstr ""
+
+#: admin/views/settings.php:424
+msgid "Sports:"
+msgstr ""
+
+#: admin/views/settings.php:425
+msgid "Entertainment:"
+msgstr ""
+
+#: admin/views/settings.php:426
+msgid "Science:"
+msgstr ""
+
+#: admin/views/settings.php:427
+msgid "Health:"
+msgstr ""
+
+#: admin/views/settings.php:430
+msgid "RSS feeds from other sources (Crypto, Technology, etc.):"
+msgstr ""
+
+#: admin/views/settings.php:431
+msgid "⚠️ IMPORTANT: You must use RSS feed URLs, not regular web pages."
+msgstr ""
+
+#: admin/views/settings.php:432
+msgid "Cointelegraph (Crypto in Spanish):"
+msgstr ""
+
+#: admin/views/settings.php:433
+msgid "CoinDesk (Crypto in English):"
+msgstr ""
+
+#: admin/views/settings.php:434
+msgid "Decrypt (Crypto in English):"
+msgstr ""
+
+#: admin/views/settings.php:435
+msgid "Xataka Mexico:"
+msgstr ""
+
+#: admin/views/settings.php:436
+msgid "Wired (Science):"
+msgstr ""
+
+#: admin/views/settings.php:437
+msgid "Wired (Security):"
+msgstr ""
+
+#: admin/views/settings.php:438
+msgid "Ars Technica:"
+msgstr ""
+
+#: admin/views/settings.php:439
+msgid "The Verge:"
+msgstr ""
+
+#: admin/views/settings.php:446
+msgid "Search Template"
+msgstr ""
+
+#: admin/views/settings.php:460
+msgid ""
+"URL used to search news by topic. Use {topic} as the placeholder for the "
+"topic name."
+msgstr ""
+
+#: admin/views/settings.php:463 admin/views/settings.php:765
+#: admin/views/settings.php:894 admin/views/settings.php:917
+msgid "Restore default"
+msgstr ""
+
+#: admin/views/settings.php:479
+msgid "Choose whether news digests are created as posts or as pages."
+msgstr ""
+
+#: admin/views/settings.php:486
+msgid "Content Format"
+msgstr ""
+
+#: admin/views/settings.php:491
+msgid "Gutenberg blocks (recommended)"
+msgstr ""
+
+#: admin/views/settings.php:492
+msgid "Classic HTML"
+msgstr ""
+
+#: admin/views/settings.php:495
+msgid ""
+"Gutenberg produces native content compatible with the block editor. Classic "
+"HTML is for older editors."
+msgstr ""
+
+#: admin/views/settings.php:514 admin/views/settings.php:860
+msgid "Select Image"
+msgstr ""
+
+#: admin/views/settings.php:517 admin/views/settings.php:863
+msgid "Remove"
+msgstr ""
+
+#: admin/views/settings.php:525
+msgid ""
+"Fixed image used as the featured image of the news post. If none is "
+"selected, no featured image is assigned."
+msgstr ""
+
+#: admin/views/settings.php:541
+msgid "Generate an AI image for the news digest"
+msgstr ""
+
+#: admin/views/settings.php:544
+msgid ""
+"The image is generated with AI from the top headlines and inserted at the "
+"beginning of the content (below the title, before the text). Image "
+"generation API usage has an additional cost."
+msgstr ""
+
+#: admin/views/settings.php:551
+msgid "Image Gallery"
+msgstr ""
+
+#: admin/views/settings.php:560
+msgid "Show a horizontal image gallery in each section/topic"
+msgstr ""
+
+#: admin/views/settings.php:563
+msgid ""
+"Each topic shows a horizontal gallery with the images of its news. Images "
+"are downloaded, resized and saved to the media library."
+msgstr ""
+
+#: admin/views/settings.php:566
+msgid "Gallery features:"
+msgstr ""
+
+#: admin/views/settings.php:568
+msgid "Up to 5 images per topic"
+msgstr ""
+
+#: admin/views/settings.php:569
+msgid "Images resized to 400x225px"
+msgstr ""
+
+#: admin/views/settings.php:570
+msgid "Horizontal scrolling"
+msgstr ""
+
+#: admin/views/settings.php:571
+msgid "WordPress compatible (no JavaScript)"
+msgstr ""
+
+#: admin/views/settings.php:572
+msgid "Click an image to open the original story"
+msgstr ""
+
+#: admin/views/settings.php:580
+msgid "Reference Style"
+msgstr ""
+
+#: admin/views/settings.php:585
+msgid "Inline (simple superscript)"
+msgstr ""
+
+#: admin/views/settings.php:586
+msgid "Circles (number in a circle)"
+msgstr ""
+
+#: admin/views/settings.php:587
+msgid "Squares (number in a square)"
+msgstr ""
+
+#: admin/views/settings.php:588
+msgid "Badge (label style)"
+msgstr ""
+
+#: admin/views/settings.php:591
+msgid "How the reference numbers to news sources are displayed."
+msgstr ""
+
+#: admin/views/settings.php:596
+msgid "Preview:"
+msgstr ""
+
+#: admin/views/settings.php:598 admin/views/settings.php:601
+#: admin/views/settings.php:607 admin/views/settings.php:613
+msgid "Sample text"
+msgstr ""
+
+#: admin/views/settings.php:624
+msgid "Reference Color"
+msgstr ""
+
+#: admin/views/settings.php:639
+msgid "Main color for the reference numbers."
+msgstr ""
+
+#: admin/views/settings.php:646
+msgid "Reference Size"
+msgstr ""
+
+#: admin/views/settings.php:660
+msgid "Size of the reference numbers (12px - 32px). Default: 24px."
+msgstr ""
+
+#: admin/views/settings.php:667
+msgid "Reference Layout"
+msgstr ""
+
+#: admin/views/settings.php:672
+msgid "Horizontal (inline)"
+msgstr ""
+
+#: admin/views/settings.php:673
+msgid "Vertical (one below the other)"
+msgstr ""
+
+#: admin/views/settings.php:676
+msgid "How the reference numbers are laid out at the end of each section."
+msgstr ""
+
+#: admin/views/settings.php:683
+msgid "Update Existing"
+msgstr ""
+
+#: admin/views/settings.php:692
+msgid "Update the same post/page instead of creating a new one"
+msgstr ""
+
+#: admin/views/settings.php:695
+msgid ""
+"When enabled, the news digest always updates the same post, keeping its "
+"permalink."
+msgstr ""
+
+#: admin/views/settings.php:699
+msgid "Post/Page to update:"
+msgstr ""
+
+#: admin/views/settings.php:705
+msgid "-- Create automatically on first run --"
+msgstr ""
+
+#: admin/views/settings.php:741
+msgid ""
+"Select the post to update, or leave it on automatic to create a new one the "
+"first time."
+msgstr ""
+
+#: admin/views/settings.php:749
+msgid "System Prompt"
+msgstr ""
+
+#: admin/views/settings.php:762
+msgid ""
+"Defines the AI's role and style. Examples: \"You are a sarcastic "
+"journalist...\", \"You are a critical political analyst...\""
+msgstr ""
+
+#: admin/views/settings.php:772
+msgid "Additional Instructions"
+msgstr ""
+
+#: admin/views/settings.php:783
+msgid ""
+"E.g.: Use a sarcastic tone. Include ironic comments about the political "
+"situation..."
+msgstr ""
+
+#: admin/views/settings.php:785
+msgid ""
+"Additional instructions appended to the prompt. You can define the tone, "
+"style or specific focus."
+msgstr ""
+
+#: admin/views/settings.php:794
+msgid "Image Settings"
+msgstr ""
+
+#: admin/views/settings.php:799
+msgid "Image Size"
+msgstr ""
+
+#: admin/views/settings.php:804
+msgid "Horizontal (landscape)"
+msgstr ""
+
+#: admin/views/settings.php:805
+msgid "Square"
+msgstr ""
+
+#: admin/views/settings.php:806
+msgid "Vertical (portrait)"
+msgstr ""
+
+#: admin/views/settings.php:809
+msgid ""
+"Orientation of the generated images. Horizontal is recommended for blog "
+"featured images."
+msgstr ""
+
+#: admin/views/settings.php:816
+msgid "Image Quality"
+msgstr ""
+
+#: admin/views/settings.php:821
+msgid "Standard"
+msgstr ""
+
+#: admin/views/settings.php:822
+msgid "HD (higher cost)"
+msgstr ""
+
+#: admin/views/settings.php:825
+msgid "HD produces more detailed images but costs twice as much."
+msgstr ""
+
+#: admin/views/settings.php:832
+msgid "Watermark"
+msgstr ""
+
+#: admin/views/settings.php:841
+msgid "Apply a watermark to generated images"
+msgstr ""
+
+#: admin/views/settings.php:848
+msgid "Watermark Image"
+msgstr ""
+
+#: admin/views/settings.php:871
+msgid "A PNG image with transparency is recommended."
+msgstr ""
+
+#: admin/views/settings.php:878
+msgid "Article Prompt"
+msgstr ""
+
+#: admin/views/settings.php:891
+msgid ""
+"Prompt used to generate article images. Use {topic} as the placeholder for "
+"the article topic."
+msgstr ""
+
+#: admin/views/settings.php:901
+msgid "News Prompt"
+msgstr ""
+
+#: admin/views/settings.php:914
+msgid ""
+"Prompt used to generate news images. Use {headlines} as the placeholder for "
+"the day's headlines."
+msgstr ""
+
+#: admin/views/settings.php:926
+msgid "Automatic Scheduling"
+msgstr ""
+
+#: admin/views/settings.php:928
+msgid "Configure automatic content generation with WordPress Cron."
+msgstr ""
+
+#: admin/views/settings.php:934
+msgid "Automatic Articles"
+msgstr ""
+
+#: admin/views/settings.php:943
+msgid "Generate articles automatically"
+msgstr ""
+
+#: admin/views/settings.php:948 admin/views/settings.php:987
+#: includes/class-cron-scheduler.php:490
+msgid "Hourly"
+msgstr ""
+
+#: admin/views/settings.php:949 admin/views/settings.php:988
+#: includes/class-cron-scheduler.php:491
+msgid "Twice daily"
+msgstr ""
+
+#: admin/views/settings.php:950 admin/views/settings.php:989
+#: includes/class-cron-scheduler.php:492
+msgid "Daily"
+msgstr ""
+
+#: admin/views/settings.php:951 includes/class-cron-scheduler.php:493
+msgid "Weekly"
+msgstr ""
+
+#. translators: %s: fecha y hora de la próxima ejecución programada
+#: admin/views/settings.php:962 admin/views/settings.php:1037
+#, php-format
+msgid "Next run: %s"
+msgstr ""
+
+#: admin/views/settings.php:973
+msgid "Automatic News"
+msgstr ""
+
+#: admin/views/settings.php:982
+msgid "Generate news digests automatically"
+msgstr ""
+
+#: admin/views/settings.php:993
+msgid "Run time:"
+msgstr ""
+
+#. translators: %s: nombre de la zona horaria de WordPress
+#: admin/views/settings.php:1020
+#, php-format
+msgid "(Time zone: %s)"
+msgstr ""
+
+#: admin/views/settings.php:1026
+msgid "For \"Twice daily\": it runs at this time and 12 hours later."
+msgstr ""
+
+#: admin/views/settings.php:1048
+msgid "Publishing Status"
+msgstr ""
+
+#: admin/views/settings.php:1053
+msgid "Draft (review before publishing)"
+msgstr ""
+
+#: admin/views/settings.php:1054
+msgid "Published (publish automatically)"
+msgstr ""
+
+#: admin/views/settings.php:1058
+msgid "Status used for scheduled articles and news."
+msgstr ""
+
+#: admin/views/settings.php:1063
+msgid "Warning: content will be published without prior review."
+msgstr ""
+
+#: admin/views/settings.php:1071
+msgid "Email Notifications"
+msgstr ""
+
+#: admin/views/settings.php:1080
+msgid "Email the administrator when scheduled generation runs"
+msgstr ""
+
+#: admin/views/settings.php:1089
+msgid "Notify only when there are errors"
+msgstr ""
+
+#. translators: %s: dirección de correo de administración del sitio
+#: admin/views/settings.php:1095
+#, php-format
+msgid "Emails are sent to %s (the site's administration email)."
+msgstr ""
+
+#: admin/views/settings.php:1105
+msgid "Default Author"
+msgstr ""
+
+#: admin/views/settings.php:1125
+msgid ""
+"The author assigned to generated articles and news. If \"Current user\" is "
+"selected, the user who runs the generation is used."
+msgstr ""
+
+#: admin/views/settings.php:1134
+msgid "Save Changes"
+msgstr ""
+
+#. translators: 1: nombre del proveedor solicitado, 2: lista de proveedores disponibles
+#: includes/class-ai-provider-factory.php:44
+#, php-format
+msgid "Invalid AI provider: %1$s. Available providers: %2$s"
+msgstr ""
+
+#. translators: %s: nombre de la clase del proveedor
+#: includes/class-ai-provider-factory.php:57
+#, php-format
+msgid "Provider class not found: %s"
+msgstr ""
+
+#: includes/class-ai-provider-factory.php:73
+msgid "GPT-4, GPT-3.5 and DALL-E for text and image generation"
+msgstr ""
+
+#: includes/class-ai-provider-factory.php:79
+msgid "Claude - safe and helpful AI models"
+msgstr ""
+
+#: includes/class-ai-provider-factory.php:85
+msgid "High-performance, low-cost AI models"
+msgstr ""
+
+#: includes/class-ai-provider-factory.php:91
+msgid "Unified access to multiple AI models (GPT, Claude, Llama, Gemini, etc.)"
+msgstr ""
+
+#. translators: %d: código de estado HTTP
+#: includes/class-ai-provider-interface.php:154
+#, php-format
+msgid "HTTP error %d"
+msgstr ""
+
+#: includes/class-ai-provider-interface.php:241
+msgid "API key not configured"
+msgstr ""
+
+#: includes/class-article-generator.php:91
+#: includes/class-cron-scheduler.php:128 includes/class-cron-scheduler.php:191
+#: includes/class-news-aggregator.php:110
+msgid "AI provider not configured"
+msgstr ""
+
+#: includes/class-article-generator.php:98
+msgid "No topic was specified and no topics are configured"
+msgstr ""
+
+#: includes/class-article-generator.php:180
+#: includes/class-news-aggregator.php:579
+msgid "Publishing..."
+msgstr ""
+
+#: includes/class-article-generator.php:438
+#: includes/class-news-aggregator.php:2557
+msgid "Could not create the post in WordPress"
+msgstr ""
+
+#: includes/class-background-jobs.php:126
+msgid "Starting generation..."
+msgstr ""
+
+#: includes/class-background-jobs.php:149
+msgid "Completed"
+msgstr ""
+
+#. translators: %s: título del artículo
+#: includes/class-background-jobs.php:203
+#, php-format
+msgid "Article \"%s\" generated successfully."
+msgstr ""
+
+#. translators: 1: número de noticias, 2: número de temas
+#: includes/class-background-jobs.php:212
+#, php-format
+msgid "News digest generated with %1$d news items from %2$d topics."
+msgstr ""
+
+#: includes/class-cron-scheduler.php:85
+msgid "Once a week"
+msgstr ""
+
+#: includes/class-cron-scheduler.php:93
+msgid "Every 6 hours"
+msgstr ""
+
+#: includes/class-cron-scheduler.php:101
+msgid "Every 8 hours"
+msgstr ""
+
+#: includes/class-cron-scheduler.php:120
+msgid "Run skipped: another article generation is in progress"
+msgstr ""
+
+#: includes/class-cron-scheduler.php:135
+msgid "No topics configured"
+msgstr ""
+
+#. translators: 1: título del artículo, 2: ID del post
+#: includes/class-cron-scheduler.php:160
+#, php-format
+msgid "Article generated: \"%1$s\" (Post ID: %2$d)"
+msgstr ""
+
+#: includes/class-cron-scheduler.php:183
+msgid "Run skipped: another news generation is in progress"
+msgstr ""
+
+#: includes/class-cron-scheduler.php:198 includes/class-news-aggregator.php:120
+msgid "No news topics configured"
+msgstr ""
+
+#. translators: 1: ID del post, 2: número de noticias
+#: includes/class-cron-scheduler.php:220
+#, php-format
+msgid "News digest generated (Post ID: %1$d, News: %2$d)"
+msgstr ""
+
+#. translators: %s: nombre del sitio
+#: includes/class-cron-scheduler.php:398
+#, php-format
+msgid "[%s] Automatic content generation error"
+msgstr ""
+
+#. translators: 1: tipo de tarea, 2: mensaje de error, 3: fecha, 4: URL del dashboard
+#: includes/class-cron-scheduler.php:403
+#, php-format
+msgid ""
+"A scheduled task of the SesoLibre News Digest AI plugin failed.\n"
+"\n"
+"Type: %1$s\n"
+"Error: %2$s\n"
+"Date: %3$s\n"
+"\n"
+"Check the plugin dashboard: %4$s"
+msgstr ""
+
+#. translators: %s: nombre del sitio
+#: includes/class-cron-scheduler.php:450
+#, php-format
+msgid "[%s] New article generated automatically"
+msgstr ""
+
+#. translators: 1: título, 2: tema, 3: tokens usados, 4: costo estimado, 5: URL de edición
+#: includes/class-cron-scheduler.php:455
+#, php-format
+msgid ""
+"A new article was generated automatically:\n"
+"\n"
+"Title: %1$s\n"
+"Topic: %2$s\n"
+"Tokens used: %3$d\n"
+"Estimated cost: $%4$s\n"
+"\n"
+"Edit: %5$s"
+msgstr ""
+
+#. translators: %s: nombre del sitio
+#: includes/class-cron-scheduler.php:465
+#, php-format
+msgid "[%s] New news digest generated"
+msgstr ""
+
+#. translators: 1: temas, 2: noticias procesadas, 3: tokens usados, 4: costo estimado, 5: URL de edición
+#: includes/class-cron-scheduler.php:470
+#, php-format
+msgid ""
+"A new news digest was generated:\n"
+"\n"
+"Topics: %1$s\n"
+"News processed: %2$d\n"
+"Tokens used: %3$d\n"
+"Estimated cost: $%4$s\n"
+"\n"
+"Edit: %5$s"
+msgstr ""
+
+#: includes/class-cron-scheduler.php:546
+msgid "Invalid task type"
+msgstr ""
+
+#. translators: %d: código de estado HTTP
+#: includes/class-image-processor.php:47
+#, php-format
+msgid "Error downloading image: HTTP %d"
+msgstr ""
+
+#: includes/class-image-processor.php:55
+msgid "The downloaded content is not an image"
+msgstr ""
+
+#: includes/class-image-processor.php:73
+msgid "Invalid data URL format"
+msgstr ""
+
+#: includes/class-image-processor.php:86
+msgid "Error decoding base64 data"
+msgstr ""
+
+#: includes/class-image-processor.php:94
+msgid "The image data is too small"
+msgstr ""
+
+#: includes/class-image-processor.php:109
+msgid "Invalid image format (expected PNG, JPEG, GIF or WebP)"
+msgstr ""
+
+#: includes/class-image-processor.php:154
+#: includes/class-image-processor.php:324
+msgid "The GD extension is not available"
+msgstr ""
+
+#: includes/class-image-processor.php:166
+#: includes/class-image-processor.php:329
+msgid "Could not create the image"
+msgstr ""
+
+#: includes/class-image-processor.php:278
+msgid "Could not save the file"
+msgstr ""
+
+#: includes/class-image-processor.php:406
+msgid "SVG file not found"
+msgstr ""
+
+#: includes/class-news-aggregator.php:145
+msgid "Fetching headlines..."
+msgstr ""
+
+#. translators: %s: nombre del tema
+#: includes/class-news-aggregator.php:180
+#, php-format
+msgid "Processing: %s"
+msgstr ""
+
+#: includes/class-news-aggregator.php:221
+msgid "No news available for this topic"
+msgstr ""
+
+#: includes/class-news-aggregator.php:240
+msgid "Could not generate summary"
+msgstr ""
+
+#: includes/class-news-aggregator.php:321
+msgid "View source"
+msgstr ""
+
+#: includes/class-news-aggregator.php:390
+msgid "Generating general summary..."
+msgstr ""
+
+#: includes/class-news-aggregator.php:417
+msgid "Daily Summary"
+msgstr ""
+
+#: includes/class-news-aggregator.php:431
+msgid "The provider returned an empty summary"
+msgstr ""
+
+#: includes/class-news-aggregator.php:436
+msgid "No headlines available (RSS sources returned no results)"
+msgstr ""
+
+#. translators: %s: fecha del resumen
+#: includes/class-news-aggregator.php:446
+#, php-format
+msgid "News digest - %s"
+msgstr ""
+
+#: includes/class-news-aggregator.php:457
+msgid ""
+"Could not generate content. Check that news is available and that the AI "
+"provider is working correctly."
+msgstr ""
+
+#: includes/class-news-aggregator.php:494
+msgid "Generated image for the news digest"
+msgstr ""
+
+#: includes/class-news-aggregator.php:1968
+msgid "Image provider not configured"
+msgstr ""
+
+#: includes/class-news-aggregator.php:2033
+msgid "Image URL blocked for security reasons"
+msgstr ""
+
+#: includes/class-news-aggregator.php:2063
+#: includes/class-news-aggregator.php:2142
+msgid "News digest image"
+msgstr ""
+
+#: includes/class-news-aggregator.php:2086
+msgid "Invalid base64 image format"
+msgstr ""
+
+#: includes/class-news-aggregator.php:2098
+msgid "Error decoding base64 image"
+msgstr ""
+
+#: includes/class-news-aggregator.php:2130
+msgid "Error writing image file"
+msgstr ""
+
+#: includes/class-news-aggregator.php:2211
+msgid "Invalid image type"
+msgstr ""
+
+#: includes/class-news-aggregator.php:2236
+msgid "News image"
+msgstr ""
+
+#: includes/providers/class-anthropic-provider.php:159
+msgid "Invalid response from Anthropic"
+msgstr ""
+
+#: includes/providers/class-anthropic-provider.php:194
+msgid ""
+"Anthropic does not support image generation. Use OpenAI DALL-E or another "
+"provider."
+msgstr ""
+
+#: includes/providers/class-deepseek-provider.php:133
+msgid "Invalid response from DeepSeek"
+msgstr ""
+
+#. translators: %s: finish_reason devuelto por la API
+#: includes/providers/class-deepseek-provider.php:148
+#, php-format
+msgid ""
+"DeepSeek returned no content (finish_reason: %s). Reasoning models can "
+"exhaust max_tokens before answering; raise the limit or use a non-reasoning "
+"model."
+msgstr ""
+
+#: includes/providers/class-deepseek-provider.php:182
+msgid ""
+"DeepSeek does not support image generation. Use OpenAI DALL-E or another "
+"provider."
+msgstr ""
+
+#: includes/providers/class-openai-provider.php:191
+msgid "Invalid response from OpenAI"
+msgstr ""
+
+#: includes/providers/class-openai-provider.php:266
+msgid "Invalid image generation response"
+msgstr ""
+
+#: includes/providers/class-openrouter-provider.php:324
+msgid "Invalid response from OpenRouter"
+msgstr ""
+
+#. translators: %s: finish_reason devuelto por la API
+#: includes/providers/class-openrouter-provider.php:338
+#, php-format
+msgid ""
+"OpenRouter returned no content (finish_reason: %s). Reasoning models can "
+"exhaust max_tokens before answering; raise the limit or use a non-reasoning "
+"model."
+msgstr ""
+
+#: includes/providers/class-openrouter-provider.php:429
+msgid "Invalid response for image generation"
+msgstr ""
+
+#: includes/providers/class-openrouter-provider.php:605
+msgid ""
+"No image was found in the model's response. Check that the model supports "
+"image generation."
+msgstr ""
+
+#: includes/providers/class-openrouter-provider.php:679
+msgid "No image found in the response"
+msgstr ""
+
+msgid "Digest title"
+msgstr ""
+
+msgid "Title of the generated news post. Use {date} to insert the date. Leave empty to use the default."
+msgstr ""
+
+msgid "Headlines summary heading"
+msgstr ""
+
+msgid "Heading of the top headlines section at the start of the digest. Leave empty to use the default."
+msgstr ""
+
+msgid "Other (enter model ID)..."
+msgstr ""
+
+msgid "Model ID"
+msgstr ""
+
+msgid "Choose one of the recommended models for the selected provider, or \"Other\" to enter any model ID the provider offers."
+msgstr ""
+
+msgid "Anthropic declined to generate this content (safety filter). Try rephrasing the topic."
+msgstr ""
+
+msgid "Disabled by default."
+msgstr ""
+
+msgid "The images are taken from the original news pages and belong to their publishers. Enable this only if you have the right to reuse them on your site."
+msgstr ""

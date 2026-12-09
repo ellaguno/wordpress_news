@@ -6,12 +6,12 @@ This repository contains two tools:
 
 | Component | Path | Status |
 |-----------|------|--------|
-| **AI Content Generator** — WordPress plugin | [`wordpress-plugin/ai-content-generator`](wordpress-plugin/ai-content-generator) | Active (v2.12.0) |
+| **SesoLibre News Digest AI** — WordPress plugin | [`wordpress-plugin/sesolibre-news-digest-ai`](wordpress-plugin/sesolibre-news-digest-ai) | Active (v2.13.0) |
 | Python publisher (CLI, XML-RPC) | [`publica.py`](publica.py), [`src/`](src) | Legacy |
 
 ---
 
-## AI Content Generator (WordPress plugin)
+## SesoLibre News Digest AI (WordPress plugin)
 
 **Current version:** 2.12.0 · **Requires WordPress:** 5.8+ · **Tested up to:** 7.0 · **Requires PHP:** 7.4+ · **License:** GPLv2 or later
 
@@ -25,7 +25,7 @@ This repository contains two tools:
 - **Dashboard & history:** statistics, next scheduled runs with a "Run now" button, token and cost tracking (total and current month), success/error history with filters.
 - **Notifications:** optional email alerts for scheduled runs (all runs or errors only).
 
-- **Translations:** the interface is in English and ships with a Spanish translation (used for any `es_*` locale). A `.pot` template in [`languages/`](wordpress-plugin/ai-content-generator/languages) is provided for new translations.
+- **Translations:** the interface is in English and ships with a Spanish translation (used for any `es_*` locale). A `.pot` template in [`languages/`](wordpress-plugin/sesolibre-news-digest-ai/languages) is provided for new translations.
 
 ### Installation
 
@@ -35,9 +35,9 @@ This repository contains two tools:
    ./wordpress-plugin/build-release.sh
    ```
 
-   This produces `wordpress-plugin/ai-content-generator-vX.Y.Z.zip` and verifies that the version in the plugin header, the `AICG_VERSION` constant and the `Stable tag` in `readme.txt` all match.
+   This produces `wordpress-plugin/sesolibre-news-digest-ai-X.Y.Z.zip` and verifies that the version in the plugin header, the `AICG_VERSION` constant and the `Stable tag` in `readme.txt` all match.
 
-2. In WordPress, go to **Plugins → Add New → Upload Plugin** and upload the zip (or copy the `ai-content-generator` folder into `wp-content/plugins/`).
+2. In WordPress, go to **Plugins → Add New → Upload Plugin** and upload the zip (or copy the `sesolibre-news-digest-ai` folder into `wp-content/plugins/`).
 3. Activate the plugin.
 4. Go to **AI Content → Settings**, enter the API key for your provider and click **Test Connection**.
 5. Configure your article topics and news topics/sources, then generate content from **AI Content → Generate Article** or **Generate News**.
@@ -65,7 +65,7 @@ Prompts and generated content are sent to the configured AI provider. API keys, 
 
 ### Changelog
 
-See [`readme.txt`](wordpress-plugin/ai-content-generator/readme.txt) for the full changelog.
+See [`readme.txt`](wordpress-plugin/sesolibre-news-digest-ai/readme.txt) for the full changelog.
 
 ---
 
