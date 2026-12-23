@@ -115,6 +115,10 @@ python publica.py --noticias --sitio example_site
 
 ---
 
+## Support this project
+
+☕ If you find this project useful, you can support it: [buy me a coffee](https://buymeacoffee.com/ellaguno).
+
 ## License
 
 The WordPress plugin is licensed under GPLv2 or later.
